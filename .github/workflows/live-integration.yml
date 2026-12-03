@@ -1,6 +1,11 @@
 name: Live integration
 on:
   workflow_dispatch:
+    inputs:
+      gemini_free_tier_confirmed:
+        description: 'Gemini handoff only (confirm Google project is Free tier, no paid billing)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -37,6 +42,7 @@ jobs:
           rm ollama.tar.zst
           echo "$RUNNER_TEMP/ollama-dist/bin" >> "$GITHUB_PATH"
       - name: Pull weights and execute the two-agent scenario
+        if: ${{ !inputs.gemini_free_tier_confirmed }}
         run: |
           ollama serve > .runtime/ollama.log 2>&1 &
           for i in $(seq 1 30); do
@@ -46,7 +52,21 @@ jobs:
           python setup_integration.py --pull-models
           python -u run_integration.py --trace .runtime/live-trace.json
       - name: Run paired evidence benchmark
+        if: ${{ !inputs.gemini_free_tier_confirmed }}
         run: python -u benchmark_evidence.py --output .runtime/evidence-benchmark.json
+      - name: Run Qwen to Gemini synthetic handoff
+        if: ${{ inputs.gemini_free_tier_confirmed }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo 'GEMINI_API_KEY missing'; exit 1; fi
+          ollama serve > .runtime/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 2
+          done
+          python setup_integration.py --pull-models --model-b qwen2.5:3b
+          python -u run_integration.py --gemini --trace .runtime/live-trace.json
       - name: Store synthetic run evidence
         if: always()
         uses: actions/upload-artifact@v4
