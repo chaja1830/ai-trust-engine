@@ -162,7 +162,9 @@ class Pipeline:
             "retrieved_records": records, "retrieved_memory": [r["claim"] for r in records],
             "instructions": instructions, "open_tasks": tasks, "deliverable": deliverable,
             "completed_task": completed, "completed_tasks": [completed] if completed else [],
-            "status": "supported_by_supplied_documents" if accepted else "insufficient_evidence",
+            "status": ("partially_supported_by_supplied_documents" if accepted and rejected
+                       else "supported_by_supplied_documents" if accepted
+                       else "insufficient_evidence"),
         }
 
     def _persist(self, state, output, documents, prior_ids=()):
