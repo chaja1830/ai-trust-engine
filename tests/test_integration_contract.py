@@ -70,6 +70,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(handoff["accepted"][0]["claim"], self.friday)
         self.assertEqual(len(self.memory.rows), 1)
 
+    def test_mixed_verdict_is_not_reported_as_fully_supported(self):
+        self.runtime.outputs["a"] = [{"claims": [claim(self.friday), claim("Monday.")]}]
+        output = self.pipeline.first(self.state)["handoff"]
+        self.assertEqual(output["status"], "partially_supported_by_supplied_documents")
+        self.assertEqual([r["claim"] for r in output["accepted"]], [self.friday])
+        self.assertEqual([r["claim"] for r in output["rejected"]], ["Monday."])
+        self.assertEqual(len(self.memory.rows), 1)
+
     def test_handoff_reads_real_record_id_and_finishes_only_the_draft(self):
         self.handoff()
         self.state.update(self.pipeline.second(self.state))
