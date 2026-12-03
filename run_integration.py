@@ -1,6 +1,7 @@
 """Run the live two-model handover and retain evidence for each observation."""
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -12,7 +13,7 @@ from urllib.request import urlopen
 import uuid
 from importlib import metadata
 
-from trust_engine.integration import LocalOllama, Mem0Store, MiniCheck, Pipeline
+from trust_engine.integration import LocalOllama, Mem0Store, MiniCheck, Pipeline, SKILL
 
 DEMO = Path(__file__).resolve().parent / "examples/integration.json"
 WEEKDAYS = set("monday tuesday wednesday thursday friday saturday sunday".split())
@@ -40,6 +41,26 @@ class Trace:
         print(f"{'PASS' if passed else 'FAIL'} {label}", flush=True)
         if not passed:
             raise RuntimeError(f"Acceptance check failed: {label}")
+
+
+class ObservedOllama(LocalOllama):
+    """Record actual calls of the bundled synthetic evaluation, including failures."""
+
+    def __init__(self, base, trace):
+        super().__init__(base)
+        self.trace = trace
+
+    def generate(self, model, prompt, system="", structured=False):
+        calls = self.trace.data.setdefault("model_calls", [])
+        call = {"model": model, "at_utc": datetime.now(timezone.utc).isoformat(),
+                "prompt": prompt, "system_sha256": evidence_hash(system),
+                "upstream_policy_in_system": bool(system and system.startswith(SKILL.read_text(encoding="utf-8")))}
+        calls.append(call)
+        self.trace.flush()
+        response = super().generate(model, prompt, system=system, structured=structured)
+        call["response"] = response
+        self.trace.flush()
+        return response
 
 
 def resolve_model(inventory, tag):
@@ -123,7 +144,10 @@ def run(args, trace):
     trace.check("two_distinct_agent_weights", digests[args.model_a] != digests[args.model_b])
 
     from langgraph.checkpoint.sqlite import SqliteSaver
-    runtime = LocalOllama(args.ollama)
+    with urlopen(args.ollama.rstrip("/") + "/api/version", timeout=20) as response:
+        trace.save("ollama_server", json.load(response))
+    trace.save("policy_sha256", hashlib.sha256(SKILL.read_bytes()).hexdigest())
+    runtime = ObservedOllama(args.ollama, trace) if built_in else LocalOllama(args.ollama)
     checker = MiniCheck(runtime)
     folder = args.data_dir
     folder.mkdir(parents=True, exist_ok=True)
@@ -226,4 +250,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
