@@ -6,42 +6,51 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       MEM0_TELEMETRY: "false"
       OLLAMA_HOST: 127.0.0.1:11434
       OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_CONTEXT_LENGTH: "2048"
+      OLLAMA_NO_CLOUD: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Install Python dependencies
+          python-version: "3.12"
+      - name: Install Python libraries
         run: |
-          python -m pip install -r requirements-integration.txt
-          python -m pip freeze
-      - name: Install Ollama and start local runtime
+          mkdir -p .runtime
+          python setup_integration.py
+          python -m pip check
+          python -m pip freeze > .runtime/packages.txt
+      - name: Run adapter tests
+        run: python -m unittest discover -s tests -v
+      - name: Install the tested CPU runtime
         run: |
-          curl -fsSL https://ollama.com/install.sh -o /tmp/ollama-install.sh
-          sh /tmp/ollama-install.sh
-          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          cd "$RUNNER_TEMP"
+          curl -fLSs --retry 3 https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-amd64.tar.zst -o ollama.tar.zst
+          echo '8eb99f9dd91c82f4c51a2c891415bfbdf07bd43f627d82514c47dfd613d2070f  ollama.tar.zst' | sha256sum -c -
+          mkdir ollama-dist
+          tar --zstd --exclude='lib/ollama/cuda*' --exclude='lib/ollama/rocm*' --exclude='lib/ollama/vulkan*' -xf ollama.tar.zst -C ollama-dist
+          rm ollama.tar.zst
+          echo "$RUNNER_TEMP/ollama-dist/bin" >> "$GITHUB_PATH"
+      - name: Pull weights and execute the two-agent scenario
+        run: |
+          ollama serve > .runtime/ollama.log 2>&1 &
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:11434/api/tags; then exit 0; fi
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
             sleep 2
           done
-          cat /tmp/ollama.log
-          exit 1
-      - name: Pull models
-        run: |
-          ollama pull qwen2.5:3b
-          ollama pull llama3.2:3b
-          ollama pull nomic-embed-text
-          ollama pull bespoke-minicheck
-          ollama list
-      - name: Adapter unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Four-component live smoke test
-        run: python -u run_integration.py
-      - name: Runtime log on failure
-        if: failure()
-        run: tail -n 100 /tmp/ollama.log || true
+          python setup_integration.py --pull-models
+          python -u run_integration.py --trace .runtime/live-trace.json
+      - name: Store synthetic run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-integration-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 3
+          path: |
+            .runtime/live-trace.json
+            .runtime/packages.txt
