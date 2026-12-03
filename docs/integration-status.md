@@ -1,0 +1,10 @@
+# Integration status — 2026-12-03
+The previous local v0.0.2 passed nine unit/mock tests. This repository snapshot contains the integration code, with an additional explicit agent-B memory readback check. The updated snapshot has not yet been executed. Direct GitHub downloads fail in the build environment (DNS). No real model execution recorded yet.
+## Upstream
+- https://github.com/mskadu/opencode-agent-skills — anti-sycophancy skill and MIT license, upstream blob 000bd564efc953a0409b465ca17b1c5d9e7c20d8.
+- https://ollama.com/library/bespoke-minicheck — model weights separately downloaded; review model terms.
+- https://github.com/mem0ai/mem0 — memory engine.
+- https://github.com/langchain-ai/langgraph — workflow/checkpoint.
+No upstream model weights distributed. Review all dependency licenses before public release.
+## Acceptance
+Real MiniCheck positive and negative controls; local Mem0 write and read; anti-sycophancy policy supplied to both live models (effect not yet measured); real LangGraph checkpoint and handoff; second model reads first model's memory; open tasks preserved. All must pass. No performance claims. Record pip freeze and model digests.
