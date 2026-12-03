@@ -24,8 +24,10 @@ jobs:
       - name: Validate selected Gemini mode
         if: ${{ inputs.gemini_free_tier_confirmed }}
         run: |
-          echo 'Select improve/evidence-evaluation for Gemini mode.'
-          exit 1
+          if [ ! -f trust_engine/gemini_runtime.py ]; then
+            echo 'Select improve/evidence-evaluation for Gemini mode.'
+            exit 1
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
