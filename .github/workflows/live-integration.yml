@@ -45,6 +45,8 @@ jobs:
           done
           python setup_integration.py --pull-models
           python -u run_integration.py --trace .runtime/live-trace.json
+      - name: Run paired evidence benchmark
+        run: python -u benchmark_evidence.py --output .runtime/evidence-benchmark.json
       - name: Store synthetic run evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -54,3 +56,4 @@ jobs:
           path: |
             .runtime/live-trace.json
             .runtime/packages.txt
+            .runtime/evidence-benchmark.json
