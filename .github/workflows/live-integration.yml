@@ -1,6 +1,11 @@
 name: Live integration
 on:
   workflow_dispatch:
+    inputs:
+      gemini_free_tier_confirmed:
+        description: 'Gemini handoff only (confirm Google project is Free tier, no paid billing)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -16,6 +21,11 @@ jobs:
       OLLAMA_NO_CLOUD: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Validate selected Gemini mode
+        if: ${{ inputs.gemini_free_tier_confirmed }}
+        run: |
+          echo 'Select improve/evidence-evaluation for Gemini mode.'
+          exit 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
