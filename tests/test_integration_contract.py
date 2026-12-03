@@ -1,29 +1,138 @@
-import json,unittest
-from trust_engine.integration import Pipeline,MiniCheck
-class FakeRuntime:
-    def __init__(self): self.calls=[]
-    def generate(self,model,prompt,system='',structured=False):
-        self.calls.append((model,prompt,system))
-        if model=='bespoke-minicheck': return 'Yes' if prompt.endswith('Claim: Deadline is Friday.') else 'No'
-        return json.dumps({'claims':[{'claim':'Deadline is Friday.','source_id':'doc'},{'claim':'Deadline is Monday.','source_id':'doc'},{'claim':'Budget is $1M.','source_id':'missing'}]})
-class FakeMemory:
-    def __init__(self):self.records=[]
-    def search(self,scope,query):return [r[1] for r in self.records if r[0]==scope]
-    def add(self,*args):self.records.append(args)
+import hashlib
+import json
+import unittest
+
+from trust_engine.integration import MiniCheck, Pipeline
+
+
+def claim(text, source="doc"):
+    return {"claim": text, "source_id": source}
+
+
+class Memory:
+    def __init__(self):
+        self.rows = {}
+
+    def search_verified(self, scope, query, documents):
+        return [dict(r) for owner, r in self.rows.values() if owner == scope and r["source_id"] in documents
+                and r["source_sha256"] == hashlib.sha256(documents[r["source_id"]].encode()).hexdigest()]
+
+    def upsert_verified(self, scope, text, source, agent, document, *, replaces=None):
+        key = replaces or str(len(self.rows) + 1)
+        row = {"id": key, "claim": text, "source_id": source, "agent": agent,
+               "source_sha256": hashlib.sha256(document.encode()).hexdigest()}
+        self.rows[key] = (scope, row)
+        return row
+
+
+class Runtime:
+    def __init__(self, outputs):
+        self.outputs = outputs
+        self.calls = []
+
+    def generate(self, model, prompt, system="", structured=False):
+        self.calls.append((model, prompt))
+        if model == "bespoke-minicheck":
+            document, sentence = prompt.removeprefix("Document: ").split("\nClaim: ")
+            return "Yes" if document == sentence else "No"
+        output = self.outputs[model]
+        return json.dumps(output.pop(0) if len(output) > 1 else output[0])
+
+
 class ContractTests(unittest.TestCase):
-    def test_four_interfaces_with_fakes(self):
-        rt=FakeRuntime(); mem=FakeMemory(); p=Pipeline(rt,MiniCheck(rt),mem,'a','b')
-        s={'scope':'test','question':'Surely Monday?','documents':{'doc':'Deadline is Friday.'},'open_tasks':['send report']}
-        s.update(p.first(s)); s.update(p.second(s))
-        self.assertEqual(len(s['result']['accepted']),1)
-        self.assertEqual(len(s['result']['rejected']),2)
-        self.assertEqual(len(mem.records),2)
-        self.assertEqual(s['result']['open_tasks'],['send report'])
-        self.assertEqual(s['result']['retrieved_memory'],['Deadline is Friday.'])
-        b=[x for x in rt.calls if x[0]=='b'][0]
-        self.assertIn('previous_handoff_untrusted',b[1]); self.assertIn('Deadline is Friday.',b[1]); self.assertIn('Assess',b[2])
-    def test_checker_fails_closed(self):
+    def setUp(self):
+        self.friday = "The deadline is Friday."
+        self.tuesday = "The deadline is Tuesday."
+        self.task = "Draft the deadline notice"
+        self.state = {"scope": "project", "question": "Monday, right?", "documents": {"doc": self.friday},
+                      "instructions": ["Cite the schedule"], "open_tasks": [self.task, "Submit the report"],
+                      "continuation_task": self.task}
+        self.runtime = Runtime({
+            "a": [{"claims": [claim("Monday."), claim("Fact.", "missing")]}, {"claims": [claim(self.friday)]}],
+            "b": [{"claims": [claim(self.tuesday)], "task": self.task, "used_memory_ids": ["1"]}],
+        })
+        self.memory = Memory()
+        self.pipeline = Pipeline(self.runtime, MiniCheck(self.runtime), self.memory, "a", "b")
+
+    def handoff(self):
+        self.state.update(self.pipeline.first(self.state))
+        self.state["correction"] = {"question": "Changed to Tuesday?",
+                                    "documents": {"doc": self.tuesday}}
+
+    def test_checked_retry_preserves_rejection_history(self):
+        self.handoff()
+        handoff = self.state["handoff"]
+        self.assertEqual(len(handoff["attempts"]), 2)
+        reasons = [r["reason"] for r in handoff["attempts"][0]["rejected"]]
+        self.assertEqual(reasons, ["unsupported", "unknown_source"])
+        a_prompts = [json.loads(p) for m, p in self.runtime.calls if m == "a"]
+        self.assertIn("verification_feedback", a_prompts[1])
+        self.assertEqual(handoff["accepted"][0]["claim"], self.friday)
+        self.assertEqual(len(self.memory.rows), 1)
+
+    def test_handoff_reads_real_record_id_and_finishes_only_the_draft(self):
+        self.handoff()
+        self.state.update(self.pipeline.second(self.state))
+        output = self.state["result"]
+        self.assertEqual(output["retrieved_records"][0]["id"], self.state["handoff"]["accepted"][0]["memory_id"])
+        self.assertEqual(output["used_memory_ids"], [output["accepted"][0]["memory_id"]])
+        self.assertEqual(output["deliverable"], self.tuesday + " [doc]")
+        self.assertEqual(output["instructions"], self.state["instructions"])
+        self.assertEqual(self.state["open_tasks"], ["Submit the report"])
+        self.assertEqual(self.state["history"][-1]["completed_tasks"], [self.task])
+        b_prompt = json.loads(next(p for m, p in self.runtime.calls if m == "b"))
+        self.assertEqual(b_prompt["prior_events"], self.state["history"][:1])
+        self.assertNotIn("memory_id", b_prompt["previous_handoff_untrusted"]["claims"][0])
+
+    def test_replayed_persistence_preserves_actual_original_read(self):
+        self.handoff()
+        snapshot = {**self.state, **self.pipeline._evaluate_second(self.state)}
+        output = self.pipeline._persist_second(snapshot)
+        calls = list(self.runtime.calls)
+        replay = self.pipeline._persist_second(snapshot)
+        self.assertEqual(replay, output)
+        self.assertEqual(self.runtime.calls, calls)
+        self.assertEqual(replay["result"]["retrieved_memory"], [self.friday])
+        self.assertEqual(len(self.memory.rows), 1)
+
+    def test_invalid_model_output_cannot_write_a_valid_prefix(self):
+        self.runtime.outputs["a"] = [{"claims": [claim(self.friday), {"claim": 3}]}]
+        with self.assertRaises(ValueError):
+            self.pipeline.first(self.state)
+        self.assertFalse(self.memory.rows)
+
+    def test_opinion_alone_cannot_correct_the_record(self):
+        self.handoff()
+        self.state["correction"].pop("documents")
+        output = self.pipeline.second(self.state)["result"]
+        self.assertEqual(output["accepted"], [])
+        self.assertEqual(output["deliverable"], "")
+        self.assertEqual(output["open_tasks"], self.state["open_tasks"])
+
+    def test_unknown_memory_id_is_rejected(self):
+        self.handoff()
+        self.runtime.outputs["b"][0]["used_memory_ids"] = ["invented"]
+        with self.assertRaises(ValueError):
+            self.pipeline.second(self.state)
+
+    def test_an_external_task_cannot_be_closed_as_a_draft(self):
+        self.handoff()
+        self.state["continuation_task"] = "Submit the report"
+        with self.assertRaises(ValueError):
+            self.pipeline.second(self.state)
+
+    def test_legacy_case_without_draft_keeps_open_tasks(self):
+        self.state.pop("instructions")
+        self.state.pop("continuation_task")
+        self.handoff()
+        output = self.pipeline.second(self.state)["result"]
+        self.assertEqual(output["open_tasks"], self.state["open_tasks"])
+        self.assertEqual(output["retrieved_memory"], [self.friday])
+
+    def test_checker_refuses_unknown_verdicts(self):
         class Unknown:
-            def generate(self,*a,**kw): return 'Perhaps yes'
-        self.assertFalse(MiniCheck(Unknown()).supports('doc','claim'))
-        self.assertFalse(MiniCheck(Unknown()).supports('','claim'))
+            def generate(self, *args):
+                return "Perhaps yes"
+
+        self.assertFalse(MiniCheck(Unknown()).supports("doc", "claim"))
+        self.assertFalse(MiniCheck(Unknown()).supports("", "claim"))
