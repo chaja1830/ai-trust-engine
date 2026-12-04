@@ -184,3 +184,34 @@ A separate local h8 comparison arm used real models with one deliberately inject
 connection error before B sent its inference request. See the recorded recovery
 flag, checkpoint outcomes, generated responses, and unresolved draft in the
 [interruption trace](evidence/handover-interruption.json).
+
+## GitHub Actions handover comparison
+
+Run 7 used commit 3bc7da6. The unchanged integration scenario passed all
+21 checks. The independent suite reached five of its six held-out paired
+cases before the 45-minute job limit. GitHub uploaded the partial JSON.
+The full CI run concluded cancelled. h8 was verified separately in the later
+local focused interruption run.
+
+| CI subset h3–h7 | Legacy | Improved |
+| --- | ---: | ---: |
+| End-to-end handover | 5/5 | 1/5 |
+| Wrong memories after A among observations | 3/5 | 1/3 |
+| B retrieval after observed polluted A memory | 3/3 | 1/1 |
+| Wrong completion among completed drafts | 0/5 | 0/1 |
+| Execution errors | 0/5 | 1/5 |
+| Model calls in observed runs | 30 | 35 |
+| Elapsed seconds in observed runs | 917.1 | 992.8 |
+
+Call and timing totals exclude the failed improved run and the uncompleted h8
+pair. The tested CI commit predates the partial-memory quarantine and the
+memory-ID schema change. One improved CI case still propagated a wrong memory.
+Latest local h3 prevented propagation and still failed to complete the draft.
+No general handover or error-propagation improvement is established. The next
+technical blocker is reliable factual coverage prediction for complete answers,
+followed by an independent full paired rerun. Paid model APIs were not used.
+The repository stayed private. Bespoke model terms and upstream links are in
+[upstreams.md](upstreams.md).
+
+[Actions run 7](https://github.com/chaja1830/ai-trust-engine/actions/runs/47263374817) ·
+[Archived partial CI results](evidence/actions-handover-partial.json).
