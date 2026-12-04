@@ -100,7 +100,8 @@ class Mem0Store:
                 records.append(record)
         return records
 
-    def upsert_verified(self, scope, claim, source_id, agent, document, *, replaces=None, validation=None):
+    def upsert_verified(self, scope, claim, source_id, agent, document, *, replaces=None, validation=None,
+                        expected_source_sha256=None):
         """Persist caller-verified text verbatim, or explicitly correct a prior ID."""
         _validate_scope(scope)
         if not all(isinstance(v, str) and v.strip() for v in (claim, source_id, agent, document)):
@@ -122,6 +123,8 @@ class Mem0Store:
                 if (prior["claim"] == claim and prior["source_sha256"] == metadata["source_sha256"]
                         and (validation is None or "validation" in prior)):
                     return prior
+                if expected_source_sha256 is not None and prior["source_sha256"] != expected_source_sha256:
+                    raise ValueError("Replacement source changed after review")
                 self.memory.update(replaces, text=claim, metadata=metadata)
                 memory_id = replaces
             else:

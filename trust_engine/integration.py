@@ -244,6 +244,38 @@ class Pipeline:
                        else "insufficient_evidence"),
         }
 
+    def _review_memory_revisions(self, state, output, documents, prior_ids):
+        revisions = {}
+        for item in output["accepted"]:
+            source = item["source_id"]
+            old_document = state["documents"].get(source)
+            if old_document is None or old_document == documents[source]:
+                continue
+            old = [r for r in output["retrieved_records"] if r["source_id"] == source and r["id"] in prior_ids]
+            new = [r for r in output["accepted"] if r["source_id"] == source]
+            if len(old) != 1 or len(new) != 1:
+                continue
+            prior = old[0]
+            if prior["claim"] == item["claim"]:
+                verdict = {"relation": "revalidated"}
+            else:
+                try:
+                    current_support, _ = self.verify_claims(
+                        {source: documents[source]}, [{"claim": prior["claim"], "source_id": source}]
+                    )
+                except (OSError, ValueError) as exc:
+                    verdict = {"relation": "uncertain", "error": type(exc).__name__}
+                else:
+                    if current_support:
+                        verdict = {"relation": "previous_claim_still_supported"}
+                    else:
+                        verdict = self.evidence_review.review_revision(
+                            prior["claim"], item["claim"], old_document, documents[source]
+                        )
+            revisions[source] = {**verdict, "prior_id": prior["id"],
+                                 "prior_source_sha256": prior["source_sha256"]}
+        return revisions
+
     def _persist(self, state, output, documents, prior_ids=()):
         if self.evidence_review and output["evidence_state"] != "SUPPORTED":
             # Keep partial answers in the checkpoint. The reviewer has not
@@ -252,17 +284,23 @@ class Pipeline:
         accepted = []
         for item in output["accepted"]:
             source = item["source_id"]
-            old = [r for r in output["retrieved_records"] if r["source_id"] == source and r["id"] in prior_ids]
-            same_source = [r for r in output["accepted"] if r["source_id"] == source]
             replaces = None
-            if state["documents"].get(source) != documents[source] and len(old) == len(same_source) == 1:
-                replaces = old[0]["id"]
             provenance = {}
             if self.evidence_review:
+                revision = output.get("memory_revisions", {}).get(source, {})
+                if revision.get("relation") in {"revision", "revalidated"}:
+                    replaces = revision["prior_id"]
+                    provenance["expected_source_sha256"] = revision["prior_source_sha256"]
                 provenance["validation"] = {
                     "rules": output["attempts"][-1]["assessment"]["rules"],
                     "answer_state": output["evidence_state"],
                 }
+            else:
+                old = [r for r in output["retrieved_records"]
+                       if r["source_id"] == source and r["id"] in prior_ids]
+                same_source = [r for r in output["accepted"] if r["source_id"] == source]
+                if state["documents"].get(source) != documents[source] and len(old) == len(same_source) == 1:
+                    replaces = old[0]["id"]
             row = self.memory.upsert_verified(state["scope"], item["claim"], source,
                                               output["agent"], documents[source], replaces=replaces,
                                               **provenance)
@@ -279,7 +317,12 @@ class Pipeline:
         return {"handoff": result, "history": [*state.get("history", []), self._event("first_agent", result)]}
 
     def _evaluate_second(self, state):
-        return {"result": self._evaluate(state, self.model_b, state["handoff"])}
+        result = self._evaluate(state, self.model_b, state["handoff"])
+        if self.evidence_review and result["evidence_state"] == "SUPPORTED":
+            documents = {**state["documents"], **state.get("correction", {}).get("documents", {})}
+            prior_ids = {row["memory_id"] for row in state["handoff"]["accepted"] if "memory_id" in row}
+            result["memory_revisions"] = self._review_memory_revisions(state, result, documents, prior_ids)
+        return {"result": result}
 
     def _persist_second(self, state):
         correction = state.get("correction", {})
