@@ -24,3 +24,10 @@ the legacy gate remain available for paired comparison.
 
 [Evaluation protocol and latest observed results](docs/phase-two.md) ·
 [Upstream tools and model terms](docs/upstreams.md).
+
+Held-out answer evaluation scored 15/16 with the phase-two review and 13/16
+with the previous gate. Exact evidence states matched 7/16. One focused
+A–B–C test prevented a wrong record from propagating, but the stricter
+coverage decision also prevented its valid draft. The branch is still
+experimental. See the linked report for independent counts, timing, raw
+results, and the successful separate Qwen–Llama smoke.

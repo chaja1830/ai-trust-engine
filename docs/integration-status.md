@@ -17,3 +17,10 @@ eight-case benchmark remains unchanged. The phase-two branch has a local
 relevance and conflict review and an explicit validation record for memory
 admission. These changes are experimental until their final held-out and
 handover comparisons have completed.
+
+The phase-two local smoke passed all 21 live checks. The 16-case final answer
+comparison improved from 13/16 to 15/16, and the revised gate cost 43 attributed
+inference calls versus 30. These counts exclude Mem0 embedding requests. The
+h3 A–B–C retest blocked the pre-correction memory and kept the draft pending
+because the reviewer mislabeled the correct answer PARTIAL. This regression
+prevents claiming complete engine improvement.
