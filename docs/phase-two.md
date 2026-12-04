@@ -153,3 +153,29 @@ them as verified fact memory. This conservative guard can withhold a good
 partial fact when the coverage judge is overly strict. The held-out answer results
 predate this persistence-only change and applying it leaves those answer scores
 unchanged. The latest regression suite has 30 tests.
+
+## Latest focused A → B → C evidence
+
+The h3 case asks for a date when the initial document only says it is unassigned.
+The original engine wrote that status as a fact answering the request. B read
+it and produced a correct cited draft after the new document arrived. C read
+the corrected date. The initial improved trial instead stopped because B
+invented a memory ID. The generation schema now omits that field when no memory
+exists and restricts it to actual retrieved IDs otherwise.
+
+| h3 observation | Legacy | Improved after focused retry |
+| --- | ---: | ---: |
+| Wrong memories after A | 1/1 retrieved | 0/0 retrieved |
+| B received the wrong A memory | Yes | No |
+| Verified draft and C read | 1/1 | 0/1 |
+| Execution errors | 0/1 | 0/1 |
+| Model calls | 6 | 9 |
+| Elapsed seconds | 130.8 | 205.9 |
+
+Improved B stated the correct 19 May date but the classifier marked it PARTIAL.
+The draft stayed pending and the correct date was not sent to C as verified
+memory. This is an observed handover regression, so the overall improvement
+criterion remains unmet. The evidence gate's answer gains and this tradeoff
+are different evaluation results.
+[Initial h3 comparison](evidence/handover-h3-initial.json) ·
+[Improved h3 retry](evidence/handover-h3-retest.json).
