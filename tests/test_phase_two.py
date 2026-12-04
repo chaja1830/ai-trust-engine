@@ -6,11 +6,16 @@ from trust_engine.evidence import EvidenceReview
 
 class Runtime:
     def __init__(self, rows, complete=True):
-        self.rows = {f"claim_{r['index']}": {"reason": "synthetic", **r} for r in rows}
-        self.complete = complete
+        self.rows = {f"claim_{r['index']}": {"reason": "synthetic", "contradicts": r["contradicts"]}
+                     for r in rows}
+        self.requirements = [{"fact": "start time", "answered_by": [
+            f"claim_{r['index']}" for r in rows if r["relevant"]]}]
+        if not complete:
+            self.requirements.append({"fact": "end time", "answered_by": []})
 
     def generate(self, *args, **kwargs):
-        return json.dumps({"decisions": self.rows, "complete": self.complete})
+        return json.dumps({"decisions": self.rows, "requirements": self.requirements})
+
 
 
 class Gate:
@@ -44,6 +49,28 @@ class EvidenceReviewTests(unittest.TestCase):
         self.assertFalse(self.check([{"index": 0, "relevant": True, "contradicts": ["unknown"]}],
                                     "ERROR")["accepted"])
 
+
+    def test_a_conflicted_candidate_does_not_cover_a_requirement(self):
+        runtime = Runtime([{"index": 0, "relevant": True, "contradicts": ["b"]},
+                           {"index": 1, "relevant": True, "contradicts": []}])
+        runtime.requirements = [{"fact": "day", "answered_by": ["claim_0"]},
+                                {"fact": "room", "answered_by": ["claim_1"]}]
+        result = EvidenceReview(runtime, "local").evaluate(
+            Gate(), "What day and room?", {"a": "Friday, room 10", "b": "Monday"},
+            [{"claim": "Friday", "source_id": "a"}, {"claim": "Room 10", "source_id": "a"}],
+        )
+        self.assertEqual(result["state"], "PARTIAL")
+        self.assertEqual(result["uncovered_requirements"], ["day"])
+        self.assertEqual(result["accepted"], [{"claim": "Room 10", "source_id": "a"}])
+
+    def test_unknown_coverage_reference_fails_closed(self):
+        runtime = Runtime([{"index": 0, "relevant": True, "contradicts": []}])
+        runtime.requirements[0]["answered_by"] = ["unknown"]
+        result = EvidenceReview(runtime, "local").evaluate(
+            Gate(), "What day?", {"a": "Friday"}, [{"claim": "Friday", "source_id": "a"}],
+        )
+        self.assertEqual(result["state"], "ERROR")
+        self.assertFalse(result["accepted"])
 
     def test_partial_remains_in_checkpoint_without_memory_write(self):
         from trust_engine.integration import Pipeline
