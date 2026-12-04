@@ -132,9 +132,15 @@ class Pipeline:
         if handoff is not None:
             if handoff["scope"] != scope:
                 raise ValueError("Project differs from the handoff owner")
+            claims = handoff["accepted"]
+            if self.evidence_review:
+                # Legacy checkpoint contents must respect the same admission
+                # rule as memories retrieved through Mem0.
+                eligible_ids = {row["id"] for row in records}
+                claims = [row for row in claims if row.get("memory_id") in eligible_ids]
             context["previous_handoff_untrusted"] = {
-                "agent": handoff["agent"], "claims": [{"claim": r["claim"], "source_id": r["source_id"]}
-                                                      for r in handoff["accepted"]]}
+                "agent": handoff["agent"], "claims": [{"claim": row["claim"], "source_id": row["source_id"]}
+                                                      for row in claims]}
             context["prior_events"] = state.get("history", [])
             system += "\nIn used_memory_ids, copy the exact IDs of historical memories consulted."
         if task:
