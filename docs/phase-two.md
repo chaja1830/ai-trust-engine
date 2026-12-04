@@ -101,3 +101,14 @@ claim but marked factual coverage partial because task-level requirements were
 included in its coverage decision. The next revision narrows that decision to
 factual coverage and continues to check the draft task field independently.
 [Coverage regression trace](evidence/smoke-coverage-regression.json)
+
+The narrow local reviewer replay returned SUPPORTED on both A's and B's recorded
+successful MiniCheck candidates. It reused the actual saved grounding decisions
+and executed the revised reviewer with Qwen. This replay did not restart the
+graph or recreate the draft. [Coverage replay](evidence/coverage-replay.json)
+
+The first attempt to retain two Ollama models during the holdout was interrupted
+at model load by a runner process termination. The reproducible configuration
+for this machine keeps one loaded model and batches the benchmark by stage.
+The new timing method reduces repeated loads, so its measured seconds should
+not be pooled with earlier case-by-case timings.
