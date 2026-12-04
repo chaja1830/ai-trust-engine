@@ -99,6 +99,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "final"), required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--case", action="append", default=[], help="Run only these scenario IDs")
     parser.add_argument("--ollama", default="http://127.0.0.1:11434")
     args = parser.parse_args()
     os.environ.setdefault("MEM0_TELEMETRY", "false")
@@ -113,9 +114,11 @@ def main():
     if not all(digests.values()) or digests[a] == digests[b]:
         raise RuntimeError("Expected distinct local agent models and installed verifier and embedder")
     report = {"models": digests, "split": args.split, "runs": []}
-    for case in cases:
-        if case["split"] != args.split:
-            continue
+    selected = [case for case in cases if case["split"] == args.split
+                and (not args.case or case["id"] in args.case)]
+    if not selected or set(args.case) - {case["id"] for case in selected}:
+        parser.error("Unknown case in the selected split")
+    for case in selected:
         for improved in (False, True):
             try:
                 result = execute(case, improved, args.data_dir, runtime, memory, a, b)
