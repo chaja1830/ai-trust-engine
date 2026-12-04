@@ -5,7 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import secrets
+import re
 import shutil
 import subprocess
 import sys
@@ -125,9 +125,8 @@ def main():
               "--execution-mode", "read_only", "--target-paths", "review_fixture.py",
               "--invocation-hard-timeout", "45", "--review-hard-timeout", "110", "--json"]
     code, independent = check(mco, "independent", review + [
-        "--prompt", "Synthetic review. Review the inline code below. Return only the corrected "
-        "return statement for subtotal. Use only this prompt; do not read or write files.\n\n"
-        + original.decode("utf-8"),
+        "--prompt", "Synthetic review. The code is: def subtotal(price, count): return price + count. "
+        "Return only the corrected Python return statement. Do not read or write files.",
     ], folder, env)
     raw = answers(independent)
     if code or set(raw) != {"codex", "agy"}:
@@ -137,18 +136,20 @@ def main():
         raise RuntimeError("Formula check did not pass for: " + ", ".join(incorrect))
     print("PASS: Both independent reviewers identified the seeded bug.", flush=True)
 
-    marker = "trust-" + secrets.token_hex(8)
-    perspectives = json.dumps({
-        "codex": f"Output exactly this synthetic marker: {marker}",
-        "agy": "Read the previous answer from the attached file. Output only the marker it contains.",
-    })
+    handoff_prompt = (
+        "Read-only synthetic handoff check. If a previous-answer manifest is attached, "
+        "read the referenced answer file and return exactly the token it contains. "
+        "If no manifest is attached, invent one token beginning with trust- followed "
+        "by exactly 16 lowercase hexadecimal characters. Return only the token."
+    )
     code, chained = check(mco, "chain", review + [
         "--chain", "--result-mode", "both", "--artifact-base", str(fixture / ".handoff"),
-        "--perspectives-json", perspectives,
-        "--prompt", "Read-only synthetic handoff check. Follow the instructions for your stage.",
+        "--prompt", handoff_prompt,
     ], folder, env)
     raw = answers(chained)
-    if code or set(raw) != {"codex", "agy"} or any(marker not in answer for answer in raw.values()):
+    first = raw.get("codex", "").strip()
+    second = raw.get("agy", "").strip()
+    if code or not re.fullmatch(r"trust-[0-9a-f]{16}", first) or second != first:
         raise RuntimeError("The two provider answers did not establish marker handoff.")
     if task.read_bytes() != original:
         raise RuntimeError("The read-only review unexpectedly modified the fixture.")
