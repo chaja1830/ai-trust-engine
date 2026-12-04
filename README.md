@@ -1,5 +1,7 @@
 # AI Trust Engine
 
+This project is for non-commercial use only. Follow the usage and redistribution terms for each dependency, model, and dataset.
+
 [현재 개발 현황과 작업 시작 지침](PROJECT_STATUS.md) · [기존 기술 활용 검토](docs/technology-review.md)
 
 Integration baseline, not a completed or benchmarked reliability system. Four components: Bespoke-MiniCheck (grounding check), upstream anti-sycophancy skill (prompt policy, not a proven detector), Mem0 (local memory), LangGraph (handoff and checkpoint). No paid API needed for the local test.
