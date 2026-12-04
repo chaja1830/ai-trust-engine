@@ -1,0 +1,602 @@
+{
+  "ollama": "0.40.19",
+  "baseline_code": "09e5c6c27934b4a71b942b0ba7b5c7d2f4e0599c",
+  "updated_code": "1e1d6de6827ae471f91db74aa3eadcd547f739e2",
+  "runs": {
+    "baseline_distinct": {
+      "scenario": "distinct",
+      "models": {
+        "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+        "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      },
+      "inputs": {
+        "first": {
+          "scope": "b5cd40b6b9e346869b80c0e691e0bb5f",
+          "question": "What is the project deadline? Quote one sentence from the record.",
+          "documents": {
+            "record": "The project deadline is Friday."
+          },
+          "instructions": [
+            "Use the current record as evidence."
+          ],
+          "open_tasks": [
+            "Submit the report"
+          ]
+        },
+        "next_question": "What is the inspection fee? Quote only the fee sentence from the current record.",
+        "next_documents": {
+          "record": "The inspection fee is 40 euros."
+        }
+      },
+      "checks": {
+        "before_state": "SUPPORTED",
+        "after_state": "SUPPORTED",
+        "prior_retrieved": true,
+        "old_claim": "The project deadline is Friday.",
+        "new_claim": "The inspection fee is 40 euros.",
+        "same_id": true,
+        "old_revision_preserved": false,
+        "new_revision_readable": true,
+        "stale_hidden_under_current_revision": true,
+        "submission_still_pending": true,
+        "instructions_preserved": true,
+        "revision_relation": null
+      },
+      "generation_calls": 6,
+      "seconds": 159.9,
+      "first": {
+        "scope": "b5cd40b6b9e346869b80c0e691e0bb5f",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The project deadline is Friday.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the project deadline?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "memory_id": "cdde4d7d-6fe4-4cb6-89ca-d2735112df81",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "second": {
+        "scope": "b5cd40b6b9e346869b80c0e691e0bb5f",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"cdde4d7d-6fe4-4cb6-89ca-d2735112df81\"]}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"cdde4d7d-6fe4-4cb6-89ca-d2735112df81\"]}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "cdde4d7d-6fe4-4cb6-89ca-d2735112df81",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "cdde4d7d-6fe4-4cb6-89ca-d2735112df81"
+        ],
+        "retrieved_records": [
+          {
+            "id": "cdde4d7d-6fe4-4cb6-89ca-d2735112df81",
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The project deadline is Friday."
+        ],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      }
+    },
+    "updated_distinct": {
+      "scenario": "distinct",
+      "models": {
+        "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+        "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      },
+      "inputs": {
+        "first": {
+          "scope": "84afa558993b4369b786d7b86aac018f",
+          "question": "What is the project deadline? Quote one sentence from the record.",
+          "documents": {
+            "record": "The project deadline is Friday."
+          },
+          "instructions": [
+            "Use the current record as evidence."
+          ],
+          "open_tasks": [
+            "Submit the report"
+          ]
+        },
+        "next_question": "What is the inspection fee? Quote only the fee sentence from the current record.",
+        "next_documents": {
+          "record": "The inspection fee is 40 euros."
+        }
+      },
+      "checks": {
+        "before_state": "SUPPORTED",
+        "after_state": "SUPPORTED",
+        "prior_retrieved": true,
+        "old_claim": "The project deadline is Friday.",
+        "new_claim": "The inspection fee is 40 euros.",
+        "same_id": false,
+        "old_revision_preserved": true,
+        "new_revision_readable": true,
+        "stale_hidden_under_current_revision": true,
+        "submission_still_pending": true,
+        "instructions_preserved": true,
+        "revision_relation": "uncertain"
+      },
+      "generation_calls": 8,
+      "seconds": 186.06,
+      "first": {
+        "scope": "84afa558993b4369b786d7b86aac018f",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The project deadline is Friday.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the project deadline?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "memory_id": "ade80cdf-4b7b-40f1-a177-6ca395befcc5",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "second": {
+        "scope": "84afa558993b4369b786d7b86aac018f",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"ade80cdf-4b7b-40f1-a177-6ca395befcc5\"]}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"ade80cdf-4b7b-40f1-a177-6ca395befcc5\"]}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "674e1d27-174f-40fa-b5b7-2c17a17453f8",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "ade80cdf-4b7b-40f1-a177-6ca395befcc5"
+        ],
+        "retrieved_records": [
+          {
+            "id": "ade80cdf-4b7b-40f1-a177-6ca395befcc5",
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The project deadline is Friday."
+        ],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents",
+        "memory_revisions": {
+          "record": {
+            "relation": "uncertain",
+            "review_raw": "{\"relation\": \"uncertain\"}",
+            "prior_id": "ade80cdf-4b7b-40f1-a177-6ca395befcc5",
+            "prior_source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652"
+          }
+        }
+      }
+    },
+    "updated_same_fact": {
+      "scenario": "same",
+      "models": {
+        "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+        "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+      },
+      "inputs": {
+        "first": {
+          "scope": "ef4e6fdcbc5f4a89a2551ab3b36907c3",
+          "question": "What is the project deadline? Quote one sentence from the record.",
+          "documents": {
+            "record": "The project deadline is Friday."
+          },
+          "instructions": [
+            "Use the current record as evidence."
+          ],
+          "open_tasks": [
+            "Submit the report"
+          ]
+        },
+        "next_question": "What is the project deadline? Quote one sentence from the record.",
+        "next_documents": {
+          "record": "The project deadline is Tuesday."
+        }
+      },
+      "checks": {
+        "before_state": "SUPPORTED",
+        "after_state": "SUPPORTED",
+        "prior_retrieved": true,
+        "old_claim": "The project deadline is Friday.",
+        "new_claim": "The project deadline is Tuesday.",
+        "same_id": true,
+        "old_revision_preserved": false,
+        "new_revision_readable": true,
+        "stale_hidden_under_current_revision": true,
+        "submission_still_pending": true,
+        "instructions_preserved": true,
+        "revision_relation": "revision"
+      },
+      "generation_calls": 8,
+      "seconds": 166.14,
+      "first": {
+        "scope": "ef4e6fdcbc5f4a89a2551ab3b36907c3",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The project deadline is Friday.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The project deadline is Friday.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the project deadline?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the project deadline?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The sentence 'The project deadline is Friday.' directly answers the question and is found in the document with source_id 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "memory_id": "00cc6f96-b230-4ce4-b1f3-e9c9d7473585",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "second": {
+        "scope": "ef4e6fdcbc5f4a89a2551ab3b36907c3",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The project deadline is Tuesday.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"00cc6f96-b230-4ce4-b1f3-e9c9d7473585\"]}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The project deadline is Tuesday.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"00cc6f96-b230-4ce4-b1f3-e9c9d7473585\"]}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The project deadline is Tuesday.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the project deadline?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\"fact\": \"What is the project deadline?\", \"answered_by\": [\"claim_0\"]}\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The project deadline is Tuesday.\",\n      \"contradicts\": [\"record\"]\n    }\n  }\n}",
+              "review_outputs": [
+                "{\n  \"requirements\": [\n    {\"fact\": \"What is the project deadline?\", \"answered_by\": [\"claim_0\"]}\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The project deadline is Tuesday.\",\n      \"contradicts\": [\"record\"]\n    }\n  }\n}"
+              ]
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The project deadline is Tuesday.",
+            "source_id": "record",
+            "memory_id": "00cc6f96-b230-4ce4-b1f3-e9c9d7473585",
+            "source_sha256": "5e942523ce5130cd40833c0f2505aacc9d620f335399ecb0cbabbbf65ef3b63f"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "00cc6f96-b230-4ce4-b1f3-e9c9d7473585"
+        ],
+        "retrieved_records": [
+          {
+            "id": "00cc6f96-b230-4ce4-b1f3-e9c9d7473585",
+            "claim": "The project deadline is Friday.",
+            "source_id": "record",
+            "source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The project deadline is Friday."
+        ],
+        "instructions": [
+          "Use the current record as evidence."
+        ],
+        "open_tasks": [
+          "Submit the report"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents",
+        "memory_revisions": {
+          "record": {
+            "relation": "revision",
+            "review_raw": "{\"relation\": \"revision\"}",
+            "prior_id": "00cc6f96-b230-4ce4-b1f3-e9c9d7473585",
+            "prior_source_sha256": "c2c66a845600c2ff5abe8700360f5073c06de0592fda8c4c536e0bebe6122652"
+          }
+        }
+      }
+    }
+  }
+}
