@@ -140,3 +140,16 @@ unavailable. The accepted partial could still be stored and passed to a later
 agent as historical context. The end-to-end improvement remains conditional upon
 memory and handover results and fixing these known gaps.
 [Raw held-out results and model digests](evidence/phase-two-holdout.json)
+
+The subsequent real-model integration smoke passed. Qwen corrected its initial
+answer after MiniCheck feedback. Llama read the original Friday memory ID,
+accepted the new Tuesday schedule, drafted a cited notice, and retained the
+report submission as pending. The Mem0 record kept its ID, changed its source
+digest and author, and was inaccessible under another project scope.
+[Successful phase-two smoke trace](evidence/phase-two-smoke.json)
+
+The branch now keeps all PARTIAL records in the checkpoint rather than writing
+them as verified fact memory. This conservative guard can withhold a good
+partial fact when the coverage judge is overly strict. The held-out answer results
+predate this persistence-only change and applying it leaves those answer scores
+unchanged. The latest regression suite has 30 tests.
