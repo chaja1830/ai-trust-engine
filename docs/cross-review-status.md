@@ -57,3 +57,25 @@ near the context limit would not by itself prove truncation.
 [Targeted f4 and f15](evidence/cross-review-f4-f15.json) ·
 [Context probe](evidence/cross-review-context.json) ·
 [Installed dependency versions](evidence/cross-review-packages.txt)
+
+The local Qwen-to-Llama integration smoke passed 21/21, including resumed
+checkpoint, cited draft, stable memory ID under revision, and a pending
+external submission. Unit tests passed 41/41. The invented-memory-ID case
+and invalid counterevidence retry are covered by deterministic unit regressions.
+The live evaluation has not deliberately induced a malformed memory ID.
+[Integrated trace](evidence/cross-review-smoke.json)
+
+## Reproduce with the pinned local runtime
+
+Use the environment setup in [README](../README.md). Run on local Ollama
+0.40.19 with a context of 2,048 tokens and one loaded model. The inherited
+fixtures are hand-authored synthetic data, and no listed external dataset was
+incorporated. The repository has no project-wide reuse license at this revision.
+
+```sh
+python -m unittest discover -s tests -v
+python benchmark_phase_two.py --split final --output .runtime/review-answers.json
+python run_integration.py --trace .runtime/review-smoke.json
+python benchmark_handover.py --split final --case h3 --case h4 --case h5 --arm improved --data-dir .runtime/review-a
+python benchmark_handover.py --split final --case h6 --case h7 --case h8 --arm improved --data-dir .runtime/review-b
+```

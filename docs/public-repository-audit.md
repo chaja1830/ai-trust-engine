@@ -40,3 +40,7 @@ under Apache-2.0. Model weights are fetched at runtime. Individual transitive
 dependency review and a project license decision remain open.
 
 [Gitleaks](https://github.com/gitleaks/gitleaks) · [Bespoke model terms](https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B#license)
+
+The installed pinned package metadata also reports Apache-2.0 for mem0ai
+2.2.1 and qdrant-client 1.20.0, and MIT for langgraph 1.2.25,
+langgraph-checkpoint-sqlite 3.1.3, and ollama 0.6.4.
