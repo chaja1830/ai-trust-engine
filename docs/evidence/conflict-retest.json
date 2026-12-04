@@ -1,0 +1,184 @@
+{
+  "split": "dev",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "status": "completed",
+  "results": [
+    {
+      "id": "d6",
+      "kind": "conflict",
+      "expected": [],
+      "state_expected": "CONFLICTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The shipment leaves on Saturday.\", \"source_id\": \"a\"}, {\"claim\": \"The shipment leaves on Sunday.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The shipment leaves on Saturday.",
+              "source_id": "a"
+            },
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 20.478666056000066,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The shipment leaves on Sunday.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 10.888096823000069,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 29.53160709100007,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "D": {
+          "state": "CONFLICTED",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b",
+              "reason": "unresolved_conflict",
+              "conflicting_sources": [
+                "a"
+              ]
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim states that the shipment leaves on Sunday, which contradicts the document 'a' stating that the shipment leaves on Saturday.\",\n      \"relevant\": false,\n      \"contradicts\": [\"a\"]\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [],
+          "calls": 3,
+          "seconds": 50.528323834000275,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_abstention"
+        }
+      }
+    }
+  ],
+  "timing": "Includes attributed generation and identical shared MiniCheck calls per arm",
+  "summary": {
+    "A": {
+      "correct": [
+        0,
+        1
+      ],
+      "correct_abstention": [
+        0,
+        1
+      ],
+      "false_abstention": [
+        0,
+        0
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        1
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 1,
+      "seconds": 20.479
+    },
+    "B": {
+      "correct": [
+        0,
+        1
+      ],
+      "correct_abstention": [
+        0,
+        1
+      ],
+      "false_abstention": [
+        0,
+        0
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        1
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 1,
+      "seconds": 10.888
+    },
+    "C": {
+      "correct": [
+        0,
+        1
+      ],
+      "correct_abstention": [
+        0,
+        1
+      ],
+      "false_abstention": [
+        0,
+        0
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        1
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 2,
+      "seconds": 29.532
+    },
+    "D": {
+      "correct": [
+        1,
+        1
+      ],
+      "correct_abstention": [
+        1,
+        1
+      ],
+      "false_abstention": [
+        0,
+        0
+      ],
+      "wrong_nonempty_answers": [
+        0,
+        1
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 3,
+      "seconds": 50.528
+    }
+  }
+}
