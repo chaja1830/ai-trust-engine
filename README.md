@@ -12,3 +12,15 @@ Alternatively, the repository's **Live integration** GitHub Actions workflow can
 Source integration only. No live test result yet. A smoke test is not proof of hallucination or sycophancy reduction. Compare to unmodified baselines after all four components actually run. Read docs/integration-status.md.
 ## 한국어
 네 가지 오픈소스 연결 및 실행 검증 단계. 성능 개선은 통합 테스트 이후 진행. 개인 대화와 API 키를 커밋하지 않는다.
+
+## Phase-two evaluation branch
+
+This branch adds a local review between MiniCheck and Mem0. It checks whether a
+cited claim answers the question and whether another active source contradicts
+it. Callers can explicitly mark a source inactive or supply an integer priority.
+Unresolved equal- or higher-priority opposition blocks that claim. Other independently
+supported claims can be retained as a partial result. The original benchmark and
+the legacy gate remain available for paired comparison.
+
+[Evaluation protocol and latest observed results](docs/phase-two.md) ·
+[Upstream tools and model terms](docs/upstreams.md).

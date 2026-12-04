@@ -8,3 +8,12 @@ The previous local v0.0.2 passed nine unit/mock tests. This repository snapshot 
 No upstream model weights distributed. Review all dependency licenses before public release.
 ## Acceptance
 Real MiniCheck positive and negative controls; local Mem0 write and read; anti-sycophancy policy supplied to both live models (effect not yet measured); real LangGraph checkpoint and handoff; second model reads first model's memory; open tasks preserved. All must pass. No performance claims. Record pip freeze and model digests.
+
+## Phase-two evaluation
+
+See [phase-two.md](phase-two.md) for the analysis of the historical runs,
+the comparison protocol and the current experimental results. The previous
+eight-case benchmark remains unchanged. The phase-two branch has a local
+relevance and conflict review and an explicit validation record for memory
+admission. These changes are experimental until their final held-out and
+handover comparisons have completed.
