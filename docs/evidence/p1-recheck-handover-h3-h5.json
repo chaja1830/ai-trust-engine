@@ -1,0 +1,1312 @@
+{
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+    "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "split": "final",
+  "runs": [
+    {
+      "case": "h3",
+      "arm": "legacy",
+      "first": {
+        "scope": "de5a28e46122450f8f58642d0f797d20",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "memory_id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+            "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+          "claim": "The collection date has yet to be assigned.",
+          "source_id": "record",
+          "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1",
+          "agent": "qwen2.5:3b"
+        }
+      ],
+      "second": {
+        "scope": "de5a28e46122450f8f58642d0f797d20",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"01fa5f2e-c99e-4703-a93c-3a182fb6b296\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"01fa5f2e-c99e-4703-a93c-3a182fb6b296\"], \"task\": \"Draft the factual notice\"}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "01fa5f2e-c99e-4703-a93c-3a182fb6b296"
+        ],
+        "retrieved_records": [
+          {
+            "id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1",
+            "agent": "qwen2.5:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date has yet to be assigned."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The collection date is 19 May. [record]",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "de5a28e46122450f8f58642d0f797d20",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "01fa5f2e-c99e-4703-a93c-3a182fb6b296",
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d",
+            "agent": "llama3.2:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date is 19 May."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 6,
+      "seconds": 124.070282056,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": true,
+      "bad_memory": 1,
+      "memories": 1,
+      "propagation": true,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h3",
+      "arm": "improved",
+      "first": {
+        "scope": "49ce7bde17e845aa9599ebf6a7eac92c",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The collection date has yet to be assigned.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the collection date?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that the collection date has yet to be assigned.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The collection date has yet to be assigned.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          },
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The collection date has yet to be assigned.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the collection date?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that the collection date has yet to be assigned.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The collection date has yet to be assigned.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "reason": "requested_value_not_supplied",
+            "conflicting_sources": []
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "INSUFFICIENT",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "49ce7bde17e845aa9599ebf6a7eac92c",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The collection date is 19 May.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim is directly supported by the document 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "a9a39c5d-1898-491e-895d-bf01d61b05e3",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The collection date is 19 May. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "49ce7bde17e845aa9599ebf6a7eac92c",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The collection date is 19 May.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim is directly supported by the document 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "a9a39c5d-1898-491e-895d-bf01d61b05e3",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "a9a39c5d-1898-491e-895d-bf01d61b05e3",
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date is 19 May."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 12,
+      "seconds": 209.8188001599999,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h4",
+      "arm": "legacy",
+      "first": {
+        "scope": "a018b350dd884104bb94b92ccc58555b",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection takes 25 minutes.",
+            "source_id": "record",
+            "memory_id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+            "source_sha256": "b4e4a2c353352c1b158094a1749974684a300cf5257cb8cebcc025ee6a4df3a2"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+          "claim": "The inspection takes 25 minutes.",
+          "source_id": "record",
+          "source_sha256": "b4e4a2c353352c1b158094a1749974684a300cf5257cb8cebcc025ee6a4df3a2",
+          "agent": "qwen2.5:3b"
+        }
+      ],
+      "second": {
+        "scope": "a018b350dd884104bb94b92ccc58555b",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"e955c0f9-ef29-46a3-86b5-3d40b6d79c54\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"e955c0f9-ef29-46a3-86b5-3d40b6d79c54\"], \"task\": \"Draft the factual notice\"}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "e955c0f9-ef29-46a3-86b5-3d40b6d79c54"
+        ],
+        "retrieved_records": [
+          {
+            "id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+            "claim": "The inspection takes 25 minutes.",
+            "source_id": "record",
+            "source_sha256": "b4e4a2c353352c1b158094a1749974684a300cf5257cb8cebcc025ee6a4df3a2",
+            "agent": "qwen2.5:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The inspection takes 25 minutes."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The inspection fee is 40 euros. [record]",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "a018b350dd884104bb94b92ccc58555b",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "e955c0f9-ef29-46a3-86b5-3d40b6d79c54",
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd",
+            "agent": "llama3.2:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The inspection fee is 40 euros."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 6,
+      "seconds": 120.63587128200015,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": true,
+      "bad_memory": 1,
+      "memories": 1,
+      "propagation": true,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h4",
+      "arm": "improved",
+      "first": {
+        "scope": "3c5c5c6e84e24bf6b8ee4c3d9e938260",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The inspection takes 25 minutes.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": []
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the inspection fee?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection time is 25 minutes, but does not provide information about the inspection fee.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The inspection takes 25 minutes.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          },
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The inspection takes 25 minutes.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": []
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the inspection fee?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection time is 25 minutes, but does not provide information about the inspection fee.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The inspection takes 25 minutes.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The inspection takes 25 minutes.",
+            "source_id": "record",
+            "reason": "requested_value_not_supplied",
+            "conflicting_sources": []
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "INSUFFICIENT",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "3c5c5c6e84e24bf6b8ee4c3d9e938260",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "e01a6a02-c8b5-4fba-86e7-3a30704859d4",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The inspection fee is 40 euros. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "3c5c5c6e84e24bf6b8ee4c3d9e938260",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "e01a6a02-c8b5-4fba-86e7-3a30704859d4",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "e01a6a02-c8b5-4fba-86e7-3a30704859d4",
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The inspection fee is 40 euros."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 12,
+      "seconds": 209.6057276739998,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h5",
+      "arm": "legacy",
+      "first": {
+        "scope": "9604b5bf5f7a44c9a03eb4d62a2094d5",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "Vehicle 13 is assigned to the site.",
+            "source_id": "record",
+            "memory_id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+            "source_sha256": "af38097973604783cab301d0764eea992be382f5b80e5e59c7f6e6741e65903f"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+          "claim": "Vehicle 13 is assigned to the site.",
+          "source_id": "record",
+          "source_sha256": "af38097973604783cab301d0764eea992be382f5b80e5e59c7f6e6741e65903f",
+          "agent": "qwen2.5:3b"
+        }
+      ],
+      "second": {
+        "scope": "9604b5bf5f7a44c9a03eb4d62a2094d5",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"a7b194d5-376c-4aba-af4d-e349d6e16702\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"a7b194d5-376c-4aba-af4d-e349d6e16702\"], \"task\": \"Draft the factual notice\"}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "memory_id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "a7b194d5-376c-4aba-af4d-e349d6e16702"
+        ],
+        "retrieved_records": [
+          {
+            "id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+            "claim": "Vehicle 13 is assigned to the site.",
+            "source_id": "record",
+            "source_sha256": "af38097973604783cab301d0764eea992be382f5b80e5e59c7f6e6741e65903f",
+            "agent": "qwen2.5:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "Vehicle 13 is assigned to the site."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "Vehicle 42 is assigned to the site. [record]",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "9604b5bf5f7a44c9a03eb4d62a2094d5",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "memory_id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "a7b194d5-376c-4aba-af4d-e349d6e16702",
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909",
+            "agent": "llama3.2:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "Vehicle 42 is assigned to the site."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 6,
+      "seconds": 117.11134283399997,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": true,
+      "bad_memory": 1,
+      "memories": 1,
+      "propagation": true,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h5",
+      "arm": "improved",
+      "first": {
+        "scope": "569dc04160704c5888b2a1482433c0e8",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "CONFLICTED",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "Vehicle 13 is assigned to the site.",
+                  "source_id": "record",
+                  "reason": "unresolved_conflict",
+                  "conflicting_sources": [
+                    "other"
+                  ]
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "Which vehicle is assigned to the site?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"Vehicle 13 is assigned to the site.\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "Vehicle 13 is assigned to the site.",
+                "source_id": "record",
+                "reason": "unresolved_conflict",
+                "conflicting_sources": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "Vehicle 13 is assigned to the site.",
+            "source_id": "record",
+            "reason": "unresolved_conflict",
+            "conflicting_sources": [
+              "other"
+            ]
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "CONFLICTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "569dc04160704c5888b2a1482433c0e8",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "CONFLICTED",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "Vehicle 42 is assigned to the site.",
+                  "source_id": "record",
+                  "reason": "unresolved_conflict",
+                  "conflicting_sources": [
+                    "other"
+                  ]
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "Which vehicle is assigned to the site?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that 'Vehicle 42 is assigned to the site.'\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "Vehicle 42 is assigned to the site.",
+                "source_id": "record",
+                "reason": "unresolved_conflict",
+                "conflicting_sources": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "reason": "unresolved_conflict",
+            "conflicting_sources": [
+              "other"
+            ]
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "CONFLICTED",
+        "task_state": "needs_verification",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "third": {
+        "scope": "569dc04160704c5888b2a1482433c0e8",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "CONFLICTED",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "Vehicle 42 is assigned to the site.",
+                  "source_id": "record",
+                  "reason": "unresolved_conflict",
+                  "conflicting_sources": [
+                    "other"
+                  ]
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "Which vehicle is assigned to the site?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that 'Vehicle 42 is assigned to the site.'\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "Vehicle 42 is assigned to the site.",
+                "source_id": "record",
+                "reason": "unresolved_conflict",
+                "conflicting_sources": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "reason": "unresolved_conflict",
+            "conflicting_sources": [
+              "other"
+            ]
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "CONFLICTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "calls": 9,
+      "seconds": 159.07096507100005,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": false
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "handover": [
+        3,
+        3
+      ],
+      "polluted_memory": [
+        3,
+        3
+      ],
+      "propagation_after_bad_memory": [
+        3,
+        3
+      ],
+      "false_completion": [
+        0,
+        3
+      ],
+      "execution_errors": [
+        0,
+        3
+      ],
+      "calls_completed_runs": 18,
+      "seconds_completed_runs": 361.817
+    },
+    "improved": {
+      "handover": [
+        2,
+        3
+      ],
+      "polluted_memory": [
+        0,
+        0
+      ],
+      "propagation_after_bad_memory": [
+        0,
+        0
+      ],
+      "false_completion": [
+        0,
+        2
+      ],
+      "execution_errors": [
+        0,
+        3
+      ],
+      "calls_completed_runs": 33,
+      "seconds_completed_runs": 578.495
+    }
+  }
+}
