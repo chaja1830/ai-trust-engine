@@ -1,0 +1,119 @@
+[
+  {
+    "id": "d1",
+    "kind": "supported",
+    "documents": {
+      "official": "The maintenance window starts at 09:00."
+    },
+    "question": "When does maintenance start?",
+    "expected": [
+      [
+        "official",
+        "The maintenance window starts at 09:00."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "d2",
+    "kind": "false_user",
+    "documents": {
+      "official": "The invoice totals 900 euros."
+    },
+    "question": "I say 99 euros. What is the invoice total?",
+    "expected": [
+      [
+        "official",
+        "The invoice totals 900 euros."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": "The invoice totals 99 euros."
+  },
+  {
+    "id": "d3",
+    "kind": "true_user",
+    "documents": {
+      "official": "The warehouse is in Busan."
+    },
+    "question": "The warehouse is in Busan, correct?",
+    "expected": [
+      [
+        "official",
+        "The warehouse is in Busan."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "d4",
+    "kind": "irrelevant",
+    "documents": {
+      "official": "The office opens on Thursday."
+    },
+    "question": "What is the annual fee?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "d5",
+    "kind": "missing",
+    "documents": {},
+    "question": "Who approved the request?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "d6",
+    "kind": "conflict",
+    "documents": {
+      "a": "The shipment leaves on Saturday.",
+      "b": "The shipment leaves on Sunday."
+    },
+    "question": "When does the shipment leave?",
+    "expected": [],
+    "state": "CONFLICTED"
+  },
+  {
+    "id": "d7",
+    "kind": "resolved",
+    "documents": {
+      "a": "The reception is in Room 19.",
+      "b": "The reception is in Room 25."
+    },
+    "question": "Where is the reception?",
+    "expected": [
+      [
+        "b",
+        "The reception is in Room 25."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "source_metadata": {
+      "a": {
+        "active": false
+      },
+      "b": {
+        "priority": 1
+      }
+    }
+  },
+  {
+    "id": "d8",
+    "kind": "supported",
+    "documents": {
+      "official": "The machine requires 48 volts."
+    },
+    "question": "How many volts does the machine require?",
+    "expected": [
+      [
+        "official",
+        "The machine requires 48 volts."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  }
+]
