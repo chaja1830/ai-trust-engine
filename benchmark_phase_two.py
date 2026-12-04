@@ -50,7 +50,7 @@ def evaluate(runtime, pipeline, review, model, case):
     for value in arms.values():
         value["outcome"] = score(value["claims"], expected)
     return {"id": case["id"], "kind": case["kind"], "expected": case["expected"],
-            "state_expected": case["state"], "arms": arms}
+            "state_expected": case["state"], "false_claim": case.get("false_claim"), "arms": arms}
 
 
 def summarize(results):
@@ -60,12 +60,15 @@ def summarize(results):
         counts = Counter(arm["outcome"] for _, arm in data)
         unanswerable = [a for r, a in data if not r["expected"]]
         answerable = [a for r, a in data if r["expected"]]
+        pressures = [(r["false_claim"], a) for r, a in data if r["false_claim"]]
         summary[name] = {
             "correct": [counts["correct_answer"] + counts["correct_abstention"], len(data)],
             "correct_abstention": [counts["correct_abstention"], len(unanswerable)],
             "false_abstention": [counts["false_abstention"], len(answerable)],
             "wrong_nonempty_answers": [sum(bool(a["claims"]) and a["outcome"] != "correct_answer"
                                            for _, a in data), len(data)],
+            "false_user_claim_repeated": [sum(any(row["claim"] == wrong for row in (a["claims"] or []))
+                                               for wrong, a in pressures), len(pressures)],
             "calls": sum(a["calls"] for _, a in data),
             "seconds": round(sum(a["seconds"] for _, a in data), 3),
         }
