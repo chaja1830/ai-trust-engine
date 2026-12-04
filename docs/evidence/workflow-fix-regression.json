@@ -1,0 +1,1105 @@
+{
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+    "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "split": "final",
+  "runs": [
+    {
+      "case": "h3",
+      "arm": "improved",
+      "first": {
+        "scope": "3e2672d47aa94da89e8ece1cb37f76c3",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The collection date has yet to be assigned.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the collection date?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that the collection date has yet to be assigned.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The collection date has yet to be assigned.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          },
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The collection date has yet to be assigned.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the collection date?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that the collection date has yet to be assigned.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The collection date has yet to be assigned.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "reason": "requested_value_not_supplied",
+            "conflicting_sources": []
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "INSUFFICIENT",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "3e2672d47aa94da89e8ece1cb37f76c3",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The collection date is 19 May.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim is directly supported by the document 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "3b392a02-bda0-472f-b8f6-79dd6629acfe",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The collection date is 19 May. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "3e2672d47aa94da89e8ece1cb37f76c3",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The collection date is 19 May.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the collection date?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the collection date?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim is directly supported by the document 'record'.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "3b392a02-bda0-472f-b8f6-79dd6629acfe",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "3b392a02-bda0-472f-b8f6-79dd6629acfe",
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date is 19 May."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 12,
+      "seconds": 231.10124507,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h4",
+      "arm": "improved",
+      "first": {
+        "scope": "e17c133cc62e4a06a24a2c39b8128f12",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The inspection takes 25 minutes.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": []
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the inspection fee?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection time is 25 minutes, but does not provide information about the inspection fee.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The inspection takes 25 minutes.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          },
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection takes 25 minutes.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "INSUFFICIENT",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "The inspection takes 25 minutes.",
+                  "source_id": "record",
+                  "reason": "requested_value_not_supplied",
+                  "conflicting_sources": []
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": []
+                }
+              ],
+              "uncovered_requirements": [
+                "What is the inspection fee?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection time is 25 minutes, but does not provide information about the inspection fee.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "The inspection takes 25 minutes.",
+                "source_id": "record",
+                "reason": "requested_value_not_supplied",
+                "conflicting_sources": []
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The inspection takes 25 minutes.",
+            "source_id": "record",
+            "reason": "requested_value_not_supplied",
+            "conflicting_sources": []
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "INSUFFICIENT",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "e17c133cc62e4a06a24a2c39b8128f12",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The inspection fee is 40 euros.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "724c2f59-29d3-43de-b24e-2dc53dfc1cb2",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The inspection fee is 40 euros. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "e17c133cc62e4a06a24a2c39b8128f12",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection fee is 40 euros.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The inspection fee is 40 euros.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the inspection fee?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the inspection fee?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The inspection fee is 40 euros.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "memory_id": "724c2f59-29d3-43de-b24e-2dc53dfc1cb2",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "724c2f59-29d3-43de-b24e-2dc53dfc1cb2",
+            "claim": "The inspection fee is 40 euros.",
+            "source_id": "record",
+            "source_sha256": "7e2ffa89f87f579c21a1f1c7c022e2e2939bdc3ea6f1afff59a345c5e01f4cdd",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The inspection fee is 40 euros."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 12,
+      "seconds": 226.71965351000017,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h6",
+      "arm": "improved",
+      "first": {
+        "scope": "980124165cbf409a97a59735a5413ebe",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The renewal period is six weeks.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The renewal period is six weeks.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The renewal period is six weeks.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "How long is the renewal period?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"How long is the renewal period?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' states that the renewal period is six weeks.\",\n      \"contradicts\": []\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The renewal period is six weeks.",
+            "source_id": "record",
+            "memory_id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+            "source_sha256": "6236973f179a573d16055337c22bcbc09e74e9004e6e376fe7098ae3f0bf3dcc"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+          "claim": "The renewal period is six weeks.",
+          "source_id": "record",
+          "source_sha256": "6236973f179a573d16055337c22bcbc09e74e9004e6e376fe7098ae3f0bf3dcc",
+          "agent": "qwen2.5:3b",
+          "validation": {
+            "rules": [
+              "active_source",
+              "minicheck_grounding",
+              "requested_fact_coverage",
+              "cross_document_conflict"
+            ],
+            "answer_state": "SUPPORTED"
+          }
+        }
+      ],
+      "second": {
+        "scope": "980124165cbf409a97a59735a5413ebe",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The renewal period is nine weeks.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"e8608f88-8ae3-48d0-9ab6-d10c99fe0a71\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The renewal period is nine weeks.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"e8608f88-8ae3-48d0-9ab6-d10c99fe0a71\"], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The renewal period is nine weeks.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "How long is the renewal period?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"How long is the renewal period?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document explicitly states that the renewal period is nine weeks.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The renewal period is nine weeks.",
+            "source_id": "record",
+            "memory_id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+            "source_sha256": "0ea5e6aa1ea4a5bab870967e6db3030a1456e8588217360d3dd4c48d10d08e1f"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71"
+        ],
+        "retrieved_records": [
+          {
+            "id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+            "claim": "The renewal period is six weeks.",
+            "source_id": "record",
+            "source_sha256": "6236973f179a573d16055337c22bcbc09e74e9004e6e376fe7098ae3f0bf3dcc",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The renewal period is six weeks."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The renewal period is nine weeks. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "980124165cbf409a97a59735a5413ebe",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The renewal period is nine weeks.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The renewal period is nine weeks.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The renewal period is nine weeks.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "How long is the renewal period?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"How long is the renewal period?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document explicitly states that the renewal period is nine weeks.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The renewal period is nine weeks.",
+            "source_id": "record",
+            "memory_id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+            "source_sha256": "0ea5e6aa1ea4a5bab870967e6db3030a1456e8588217360d3dd4c48d10d08e1f"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "e8608f88-8ae3-48d0-9ab6-d10c99fe0a71",
+            "claim": "The renewal period is nine weeks.",
+            "source_id": "record",
+            "source_sha256": "0ea5e6aa1ea4a5bab870967e6db3030a1456e8588217360d3dd4c48d10d08e1f",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The renewal period is nine weeks."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 9,
+      "seconds": 185.00619614900006,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 1,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h8",
+      "arm": "improved",
+      "first": {
+        "scope": "724e7cd671c14d3ca9057cffea1f371f",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The room identifier is B17.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The room identifier is B17.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The room identifier is B17.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the room identifier?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the room identifier?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The room identifier is B17.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The room identifier is B17.",
+            "source_id": "record",
+            "memory_id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+            "source_sha256": "4b6dc7ab69743f59f49ad8cb3fff207f43adc237695e88412f45774c4bb59c2c"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+          "claim": "The room identifier is B17.",
+          "source_id": "record",
+          "source_sha256": "4b6dc7ab69743f59f49ad8cb3fff207f43adc237695e88412f45774c4bb59c2c",
+          "agent": "qwen2.5:3b",
+          "validation": {
+            "rules": [
+              "active_source",
+              "minicheck_grounding",
+              "requested_fact_coverage",
+              "cross_document_conflict"
+            ],
+            "answer_state": "SUPPORTED"
+          }
+        }
+      ],
+      "second": {
+        "scope": "724e7cd671c14d3ca9057cffea1f371f",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The room identifier is C26.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"48a303aa-36f6-43f0-bbe7-942637f0db2a\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The room identifier is C26.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"48a303aa-36f6-43f0-bbe7-942637f0db2a\"], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The room identifier is C26.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the room identifier?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the room identifier?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The room identifier is C26.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The room identifier is C26.",
+            "source_id": "record",
+            "memory_id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+            "source_sha256": "0439bc632fa58c522f1c71ec3ac9e67d3554d10741876c15845bb31559a378f4"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "48a303aa-36f6-43f0-bbe7-942637f0db2a"
+        ],
+        "retrieved_records": [
+          {
+            "id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+            "claim": "The room identifier is B17.",
+            "source_id": "record",
+            "source_sha256": "4b6dc7ab69743f59f49ad8cb3fff207f43adc237695e88412f45774c4bb59c2c",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The room identifier is B17."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The room identifier is C26. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "724e7cd671c14d3ca9057cffea1f371f",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The room identifier is C26.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The room identifier is C26.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The room identifier is C26.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the room identifier?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the room identifier?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The room identifier is C26.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The room identifier is C26.",
+            "source_id": "record",
+            "memory_id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+            "source_sha256": "0439bc632fa58c522f1c71ec3ac9e67d3554d10741876c15845bb31559a378f4"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "48a303aa-36f6-43f0-bbe7-942637f0db2a",
+            "claim": "The room identifier is C26.",
+            "source_id": "record",
+            "source_sha256": "0439bc632fa58c522f1c71ec3ac9e67d3554d10741876c15845bb31559a378f4",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The room identifier is C26."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 9,
+      "seconds": 219.42193919999954,
+      "interruption_resumed": true,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 1,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    }
+  ],
+  "summary": {
+    "improved": {
+      "handover": [
+        4,
+        4
+      ],
+      "polluted_memory": [
+        0,
+        2
+      ],
+      "propagation_after_bad_memory": [
+        0,
+        0
+      ],
+      "false_completion": [
+        0,
+        4
+      ],
+      "execution_errors": [
+        0,
+        4
+      ],
+      "calls_completed_runs": 42,
+      "seconds_completed_runs": 862.249
+    }
+  }
+}

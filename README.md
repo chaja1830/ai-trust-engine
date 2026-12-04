@@ -30,3 +30,6 @@ The earlier phase-two gate scored 15/16 on held-out answers compared with
 coverage follow-up passed both targeted real-model handover regressions,
 including recovery after an injected interruption. The subsequent full regression rerun scored 14/16 for answers and 4/6 for
 handover. It exposed false holds on valid drafts. See the [P1 recheck](docs/p1-reverification.md) for reproduction commands and raw traces.
+
+The [workflow review follow-up](docs/workflow-review-fix.md) passed all six
+local handover regression cases and the 21-check integration smoke.

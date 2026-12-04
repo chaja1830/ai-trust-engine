@@ -27,3 +27,12 @@ isolation, and preservation of pending report submission. Unit tests passed
 The 16-case answer benchmark was not rerun for this focused patch. The answer
 review issues f4 and f15 from the preceding P1 recheck remain open.
 [Prior P1 recheck](p1-reverification.md)
+
+The remaining four real-model handover scenarios passed on the same code.
+Across the six previously defined cases the prior improved revision completed
+four handovers and this revision completed six. No B agent received an
+unsuitable A memory in either run. Sending remained pending in all six.
+The injected interruption in h8 recovered from SQLite and completed its
+draft. These results cover the existing synthetic regression cases.
+
+[Remaining handover results](evidence/workflow-fix-regression.json)
