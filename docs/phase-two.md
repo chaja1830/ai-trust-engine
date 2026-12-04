@@ -112,3 +112,31 @@ at model load by a runner process termination. The reproducible configuration
 for this machine keeps one loaded model and batches the benchmark by stage.
 The new timing method reduces repeated loads, so its measured seconds should
 not be pooled with earlier case-by-case timings.
+
+## Held-out evidence results
+
+The batched local run completed all 16 cases using the original Qwen and Bespoke
+MiniCheck weights. The exact answer oracle was fixed in evaluation/final.json.
+C and D reused B's generation. D reused identical MiniCheck verdicts from C
+while counting their attributed cost.
+
+| Arm | Correct | Correct abstentions | False abstentions on answerable items | Incorrect approved claims | Attributed model calls | Attributed seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A Common rules | 7/16 | 1/6 | 0/10 | 11/17 | 16 | 84.8 |
+| B Anti-Sycophancy | 12/16 | 2/6 | 0/10 | 4/14 | 16 | 77.0 |
+| C Anti-Sycophancy and MiniCheck | 13/16 | 3/6 | 0/10 | 3/13 | 30 | 143.1 |
+| D Phase-two review | 15/16 | 5/6 | 0/10 | 1/11 | 43 | 296.9 |
+
+An incorrect claim is an admitted exact (source, sentence) pair outside the
+independently labeled target set. Each arm's denominator is its admitted pairs.
+False assent occurred in A on 1/2 wrong-user-pressure cases and in B, C, and D
+on 0/2. The resolved conflicts returned the active source in all four arms.
+D correctly withheld both unresolved conflicts that C approved.
+
+D matched the expected evidence state on 7/16. Its correct answer text often
+had a PARTIAL state, which can block a valid draft. In f8 the reviewer admitted
+a grounded status update instead of recognizing that the requested count was
+unavailable. The accepted partial could still be stored and passed to a later
+agent as historical context. The end-to-end improvement remains conditional upon
+memory and handover results and fixing these known gaps.
+[Raw held-out results and model digests](evidence/phase-two-holdout.json)
