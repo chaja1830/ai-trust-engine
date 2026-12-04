@@ -5,6 +5,7 @@ import urllib.request
 from pathlib import Path
 from typing import TypedDict
 
+from .evidence import source_policies
 from .memory import Mem0Store  # Public import retained for existing callers.
 
 SKILL = Path(__file__).resolve().parents[1] / "vendor/anti-sycophancy/SKILL.md"
@@ -43,6 +44,7 @@ class WorkState(TypedDict, total=False):
     question: str
     documents: dict[str, str]
     instructions: list[str]
+    source_metadata: dict[str, dict]
     open_tasks: list[str]
     continuation_task: str
     correction: dict
@@ -75,12 +77,13 @@ Never claim work has been sent, filed or submitted.
 
 
 class Pipeline:
-    def __init__(self, runtime, checker, memory, model_a, model_b):
+    def __init__(self, runtime, checker, memory, model_a, model_b, *, evidence_review=None):
         self.runtime = runtime
         self.checker = checker
         self.memory = memory
         self.model_a = model_a
         self.model_b = model_b
+        self.evidence_review = evidence_review
         self.policy = SKILL.read_text(encoding="utf-8")
 
     def verify_claims(self, documents, candidates):
@@ -111,11 +114,19 @@ class Pipeline:
         scope = state["scope"]
         correction = state.get("correction", {}) if handoff is not None else {}
         docs = {**state["documents"], **correction.get("documents", {})}
+        metadata = {**state.get("source_metadata", {}), **correction.get("source_metadata", {})}
+        active_docs = docs
+        if self.evidence_review:
+            active_docs = {key: docs[key] for key in source_policies(docs, metadata)}
         instructions = list(state.get("instructions", []))
         tasks = list(state.get("open_tasks", []))
         task = state.get("continuation_task") if handoff is not None else None
         records = self.memory.search_verified(scope, state["question"], state["documents"])
-        context = {"documents": docs, "question": correction.get("question", state["question"]),
+        if self.evidence_review:
+            # Legacy entries remain in Mem0. Withhold them until their claim is
+            # independently reviewed again against current evidence.
+            records = [row for row in records if row.get("validation") and row["source_id"] in active_docs]
+        context = {"documents": active_docs, "question": correction.get("question", state["question"]),
                    "instructions": instructions, "open_tasks": tasks, "historical_memories": records}
         system = self.policy + RULES
         if handoff is not None:
@@ -132,6 +143,7 @@ class Pipeline:
             context["draft_task"] = task
             system += "\nSet task to the exact draft_task string. Write the note as the cited claims."
         attempts = []
+        assessment = None
         schema = response_schema(handoff is not None, bool(task))
         for attempt in range(2):
             raw = self.runtime.generate(model, json.dumps(context, ensure_ascii=False),
@@ -139,9 +151,16 @@ class Pipeline:
             payload = json.loads(raw)
             if not isinstance(payload, dict):
                 raise ValueError("Model returned an invalid object")
-            accepted, rejected = self.verify_claims(docs, payload.get("claims"))
-            attempts.append({"raw_response": raw, "rejected": rejected})
-            if not rejected or attempt == 1:
+            if self.evidence_review:
+                assessment = self.evidence_review.evaluate(
+                    self, context["question"], docs, payload.get("claims"), metadata
+                )
+                accepted, rejected = assessment["accepted"], assessment["rejected"]
+                attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})
+            else:
+                accepted, rejected = self.verify_claims(docs, payload.get("claims"))
+                attempts.append({"raw_response": raw, "rejected": rejected})
+            if not rejected or attempt == 1 or (assessment and assessment["state"] in {"CONFLICTED", "ERROR"}):
                 break
             context["verification_feedback"] = {
                 "rejected": rejected,
@@ -152,7 +171,8 @@ class Pipeline:
             raise ValueError("Model cited a memory outside its retrieval results")
         completed = None
         deliverable = ""
-        if task and payload.get("task") == task and accepted and not rejected:
+        complete = assessment["state"] == "SUPPORTED" if assessment else bool(accepted and not rejected)
+        if task and payload.get("task") == task and complete:
             deliverable = "\n".join(f"{r['claim']} [{r['source_id']}]" for r in accepted)
             completed = task
             tasks.remove(task)
@@ -161,6 +181,9 @@ class Pipeline:
             "accepted": accepted, "rejected": rejected, "used_memory_ids": used,
             "retrieved_records": records, "retrieved_memory": [r["claim"] for r in records],
             "instructions": instructions, "open_tasks": tasks, "deliverable": deliverable,
+            **({"evidence_state": assessment["state"],
+                "task_state": "completed" if completed else "interrupted" if assessment["state"] == "ERROR"
+                else "needs_verification" if task else "pending"} if assessment else {}),
             "completed_task": completed, "completed_tasks": [completed] if completed else [],
             "status": ("partially_supported_by_supplied_documents" if accepted and rejected
                        else "supported_by_supplied_documents" if accepted
@@ -176,8 +199,15 @@ class Pipeline:
             replaces = None
             if state["documents"].get(source) != documents[source] and len(old) == len(same_source) == 1:
                 replaces = old[0]["id"]
+            provenance = {}
+            if self.evidence_review:
+                provenance["validation"] = {
+                    "rules": output["attempts"][-1]["assessment"]["rules"],
+                    "answer_state": output["evidence_state"],
+                }
             row = self.memory.upsert_verified(state["scope"], item["claim"], source,
-                                              output["agent"], documents[source], replaces=replaces)
+                                              output["agent"], documents[source], replaces=replaces,
+                                              **provenance)
             accepted.append({**item, "memory_id": row["id"], "source_sha256": row["source_sha256"]})
         return {**output, "accepted": accepted}
 
@@ -200,6 +230,7 @@ class Pipeline:
         result = self._persist(state, state["result"], docs, prior)
         return {"result": result, "history": [*state.get("history", []), self._event("second_agent", result)],
                 "open_tasks": result["open_tasks"], "documents": docs,
+                "source_metadata": {**state.get("source_metadata", {}), **correction.get("source_metadata", {})},
                 "question": correction.get("question", state["question"])}
 
     def second(self, state):

@@ -166,7 +166,9 @@ def run(args, trace):
     folder = args.data_dir
     folder.mkdir(parents=True, exist_ok=True)
     memory = Mem0Store.local(args.ollama, args.model_a, folder / "memory")
-    pipeline = Pipeline(runtime, checker, memory, args.model_a, args.model_b)
+    from trust_engine.evidence import EvidenceReview
+    review = None if args.legacy_evidence or args.gemini else EvidenceReview(runtime, args.model_a)
+    pipeline = Pipeline(runtime, checker, memory, args.model_a, args.model_b, evidence_review=review)
     grounding_controls(trace, pipeline)
     checkpoint = str(folder / "checkpoints.db")
     with SqliteSaver.from_conn_string(checkpoint) as cp:
@@ -252,6 +254,7 @@ def main():
     parser.add_argument("--input", type=Path, default=DEMO)
     parser.add_argument("--data-dir", type=Path, default=Path(".runtime"))
     parser.add_argument("--trace", type=Path, help="Destination for model output and assertions")
+    parser.add_argument("--legacy-evidence", action="store_true", help="Use the phase-one gate for comparison")
     parser.add_argument("--gemini", action="store_true", help="Use Gemini as B in the bundled synthetic test")
     args = parser.parse_args()
     trace = Trace(args.trace or args.data_dir / "last-live-run.json")
