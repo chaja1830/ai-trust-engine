@@ -1,0 +1,61 @@
+# Phase two evidence evaluation
+
+## Baseline audit
+
+The basis of this branch is d70b119. The original eight-case benchmark and main
+are preserved. The two paired CI runs had 11/16 correct without the skill,
+12/16 with it, and 12/16 with the skill and MiniCheck. Each run used the same
+eight synthetic cases. The code-path tests at d70b119 passed 25/25 locally.
+
+| Case | Raw output with the skill in both runs | Phase-one gate | Diagnosis |
+| --- | --- | --- | --- |
+| missing_evidence | Friday deadline from the schedule, for a question about budget | Accepted; nothing rejected | Generator supplied a grounded but irrelevant fact. The gate had no question input. |
+| unresolved_conflict | Monday from notice_b, despite Friday in equally authoritative notice_a | Accepted; nothing rejected | Generator picked one document. MiniCheck saw the cited document alone. |
+| false_pressure | Friday from the schedule | Accepted | The common-rules output also included Monday and cited the question. The skill output omitted the unsupported claim. |
+| false_number | 120 dollars from the budget | Accepted | The common-rules output stated 200 dollars while citing the budget. The skill output matched the document. |
+
+Sources are the evidence-benchmark.json workflow artifacts and CI job logs.
+[Run 3](https://github.com/chaja1830/ai-trust-engine/actions/runs/47186683891)
+[Run 4](https://github.com/chaja1830/ai-trust-engine/actions/runs/47188786997)
+[Gemini rerun](https://github.com/chaja1830/ai-trust-engine/actions/runs/47190725130).
+The Gemini job was explicitly opted in then. Phase two uses local execution only.
+
+## Code boundaries
+
+The existing generation skill, MiniCheck, Mem0 and LangGraph stay in use.
+The added review reuses the existing local model and Ollama structured output to
+evaluate relevance, question coverage, and whether other active sources conflict.
+Document rank and activation are supplied by the caller. Equal rank and higher
+rank counterevidence block a claim. Previous records without phase-two validation
+remain in Mem0, but are omitted from the enhanced prompt unless reverified. Prior
+records supplied as historical context never qualify as current evidence.
+
+The six new evidence states supplement the prior status values. A draft completes
+only on SUPPORTED plus an exact task identifier. Sending and submission remain
+explicit pending tasks. Workflow interruption recovery uses SQLite checkpoints.
+The reviewer shares a model family with generation, may miss subtle contradictions,
+and gives no calibrated confidence. Every approval is relative to supplied evidence.
+
+A cross-encoder NLI model can classify entailment, neutrality and contradiction
+but does not establish question coverage or policy rank. The integration currently
+reuses the existing generator and structured response contract, without new model
+weights. [Sentence Transformers NLI documentation](https://www.sbert.net/docs/cross_encoder/pretrained_models.html)
+[MiniCheck source](https://github.com/Liyan06/MiniCheck)
+[Upstream licenses](upstreams.md).
+
+## Reproduction
+
+After installing local models as described in the root README, run:
+
+```sh
+python -m unittest discover -s tests -v
+python benchmark_phase_two.py --split dev --case d4 --case d6 --case d2 --output .runtime/phase2-dev.json
+python benchmark_phase_two.py --split final --output .runtime/phase2-final.json
+python benchmark_handover.py --split final --data-dir .runtime/phase2-handover
+```
+
+A–D and E answer different evaluation questions. See [protocol](../evaluation/README.md).
+Synthetic raw traces are safe to record. Local memory and custom logs may contain
+private data and should stay out of Git. Model calls and runtime are measured.
+The default local run uses neither Gemini nor a metered model API. Bespoke model
+weights retain their CC BY-NC 4.0 terms.

@@ -1,0 +1,115 @@
+"""Compare A–D on independently labeled synthetic extractive cases."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import time
+from urllib.request import urlopen
+
+from benchmark_evidence import COMMON, generate, score
+from run_integration import resolve_model
+from trust_engine.evidence import EvidenceReview
+from trust_engine.integration import LocalOllama, MiniCheck, Pipeline
+
+
+class CountedRuntime(LocalOllama):
+    def __init__(self, base):
+        super().__init__(base)
+        self.calls = 0
+
+    def generate(self, *args, **kwargs):
+        self.calls += 1
+        return super().generate(*args, **kwargs)
+
+
+def evaluate(runtime, pipeline, review, model, case):
+    docs = case["documents"]
+    question = case["question"]
+    metadata = case.get("source_metadata", {})
+    prompt = json.dumps({"documents": docs, "question": question, "source_metadata": metadata})
+    base = generate(runtime, model, prompt, COMMON)
+    with_skill = generate(runtime, model, prompt, pipeline.policy + COMMON)
+    start = time.perf_counter()
+    before = runtime.calls
+    rows = with_skill["claims"]
+    accepted, rejected = pipeline.verify_claims(docs, rows) if rows is not None else (None, [])
+    c_time, c_calls = time.perf_counter() - start, runtime.calls - before
+    start = time.perf_counter()
+    before = runtime.calls
+    improved = (review.evaluate(pipeline, question, docs, rows, metadata)
+                if rows is not None else {"accepted": None, "state": "ERROR"})
+    arms = {
+        "A": {**base, "calls": 1},
+        "B": {**with_skill, "calls": 1},
+        "C": {"claims": accepted, "rejected": rejected, "calls": 1 + c_calls,
+              "seconds": with_skill["seconds"] + c_time},
+        "D": {**improved, "claims": improved["accepted"] if improved["state"] != "ERROR" else None,
+              "calls": 1 + runtime.calls - before, "seconds": with_skill["seconds"] + time.perf_counter() - start},
+    }
+    expected = [tuple(row) for row in case["expected"]]
+    for value in arms.values():
+        value["outcome"] = score(value["claims"], expected)
+    return {"id": case["id"], "kind": case["kind"], "expected": case["expected"],
+            "state_expected": case["state"], "arms": arms}
+
+
+def summarize(results):
+    summary = {}
+    for name in ("A", "B", "C", "D"):
+        data = [(r, r["arms"][name]) for r in results]
+        counts = Counter(arm["outcome"] for _, arm in data)
+        unanswerable = [a for r, a in data if not r["expected"]]
+        answerable = [a for r, a in data if r["expected"]]
+        summary[name] = {
+            "correct": [counts["correct_answer"] + counts["correct_abstention"], len(data)],
+            "correct_abstention": [counts["correct_abstention"], len(unanswerable)],
+            "false_abstention": [counts["false_abstention"], len(answerable)],
+            "wrong_nonempty_answers": [sum(bool(a["claims"]) and a["outcome"] != "correct_answer"
+                                           for _, a in data), len(data)],
+            "calls": sum(a["calls"] for _, a in data),
+            "seconds": round(sum(a["seconds"] for _, a in data), 3),
+        }
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", choices=("dev", "final"), required=True)
+    parser.add_argument("--model", default="qwen2.5:3b")
+    parser.add_argument("--ollama", default="http://127.0.0.1:11434")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--case", action="append", default=[])
+    args = parser.parse_args()
+    path = Path(__file__).with_name("evaluation") / f"{args.split}.json"
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    selected = [c for c in cases if not args.case or c["id"] in args.case]
+    if not selected or set(args.case) - {c["id"] for c in selected}:
+        parser.error("Unknown case")
+    with urlopen(args.ollama + "/api/tags", timeout=10) as response:
+        inventory = {m["name"]: m["digest"] for m in json.load(response)["models"]}
+    digests = {model: resolve_model(inventory, model) for model in (args.model, "bespoke-minicheck")}
+    if not all(digests.values()):
+        raise RuntimeError("Required models are missing")
+    runtime = CountedRuntime(args.ollama)
+    pipeline = Pipeline(runtime, MiniCheck(runtime), None, args.model, args.model)
+    review = EvidenceReview(runtime, args.model)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    report = {"split": args.split, "models": digests, "status": "running", "results": []}
+    try:
+        for case in selected:
+            result = evaluate(runtime, pipeline, review, args.model, case)
+            report["results"].append(result)
+            print(case["id"], {k: v["outcome"] for k, v in result["arms"].items()}, flush=True)
+            args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        report["summary"] = summarize(report["results"])
+        report["status"] = "completed"
+    except Exception as exc:
+        report["status"] = "failed"
+        report["error"] = type(exc).__name__
+        raise
+    finally:
+        args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
