@@ -1,0 +1,157 @@
+{
+  "split": "final",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "status": "interrupted",
+  "results": [
+    {
+      "id": "f1",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The library reopens in April."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"In April\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "In April",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 13.087484143999973,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The library reopens in April.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 16.242185885000026,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 44.19605233800007,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": [\n    {\n      \"index\": 0,\n      \"reason\": \"The candidate directly answers the question as stated in the official document.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  ],\n  \"complete\": true\n}",
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 63.8963760229999,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The council approved a 15-seat limit."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The council approved a 15-seat limit.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 13.292474493999862,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The council approved a 15-seat limit.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 16.851001236000002,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 40.43530582000017,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "ERROR",
+          "accepted": [],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": [\n    {\n      \"index\": 0,\n      \"reason\": \"The candidate directly answers the requested part of the question.\",\n      \"relevant\": true,\n      \"contradicts\": [\n        \"None of the documents contradict the candidate fact.\"\n      ]\n    }\n  ],\n  \"complete\": false\n}",
+          "error": "ValueError",
+          "claims": null,
+          "calls": 3,
+          "seconds": 70.34359937599993,
+          "reused_identical_checker_calls": 1,
+          "outcome": "invalid_output"
+        }
+      }
+    }
+  ],
+  "timing": "Includes attributed generation and identical shared MiniCheck calls per arm",
+  "interruption": "Stopped obsolete reviewer revision after the malformed review discovered on the development split. Results are an incomplete earlier holdout attempt."
+}
