@@ -22,5 +22,5 @@ The phase-two local smoke passed all 21 live checks. The 16-case final answer
 comparison improved from 13/16 to 15/16, and the revised gate cost 43 attributed
 inference calls versus 30. These counts exclude Mem0 embedding requests. The earlier
 h3 A–B–C retest blocked the pre-correction memory and kept the draft pending
-because the reviewer mislabeled the correct answer PARTIAL. The factual coverage follow-up passed h3 and h8 with real local models. Full
-independent evaluation of the current revision remains pending.
+because the reviewer mislabeled the correct answer PARTIAL. The factual coverage follow-up passed h3 and h8 with real local models. The [full P1 regression rerun](p1-reverification.md) on the existing final
+fixtures is complete. It found additional valid-draft failures.

@@ -28,6 +28,5 @@ the legacy gate remain available for paired comparison.
 The earlier phase-two gate scored 15/16 on held-out answers compared with
 13/16 for the previous gate. It also withheld some valid drafts. A factual
 coverage follow-up passed both targeted real-model handover regressions,
-including recovery after an injected interruption. The full independent
-evaluation of the latest revision is pending. See the linked report for
-reproduction commands and raw traces.
+including recovery after an injected interruption. The subsequent full regression rerun scored 14/16 for answers and 4/6 for
+handover. It exposed false holds on valid drafts. See the [P1 recheck](docs/p1-reverification.md) for reproduction commands and raw traces.

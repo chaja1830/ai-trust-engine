@@ -89,3 +89,13 @@ python benchmark_phase_two.py --split final --output .runtime/p1-answers.json
 python benchmark_handover.py --split final --case h3 --case h4 --case h5 --data-dir .runtime/p1-a
 python benchmark_handover.py --split final --case h6 --case h7 --case h8 --data-dir .runtime/p1-b
 ```
+
+## Integrated smoke
+
+The Qwen-to-Llama deadline scenario halted at `b_drafted_pending_notice`.
+Fifteen of the 16 evaluated checks passed. Five subsequent checks were not
+reached. B resumed and gave the correct Tuesday date, with the prior memory ID,
+but the reviewer listed the schedule revision and the instruction to update
+the draft and reference memory as unanswered factual requirements. The result
+stayed PARTIAL. This reproduces the h7 failure category in the main smoke
+scenario. [Raw integrated smoke trace](evidence/p1-recheck-smoke.json)
