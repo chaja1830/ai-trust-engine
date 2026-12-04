@@ -71,6 +71,21 @@ class VerifiedMemoryTests(unittest.TestCase):
         current = self.store.get_verified("p", self.first["id"], {"d": "Due Thursday."})
         self.assertEqual(current["claim"], "Due Thursday.")
 
+    def test_late_replay_is_rejected_even_after_document_reverts_to_identical_text(self):
+        friday = self.docs["d"]
+        thursday = "A shipment is due Thursday."
+        tuesday = "A shipment is due Tuesday."
+        memory_id = self.first["id"]
+        original = {"replaces": memory_id, "expected_source_sha256": self.first["source_sha256"],
+                    "expected_revision_id": self.first["revision_id"]}
+        newer = self.store.upsert_verified("p", "Due Thursday.", "d", "B", thursday, **original)
+        self.store.upsert_verified("p", "Due Friday.", "d", "C", friday,
+                                   replaces=memory_id, expected_source_sha256=newer["source_sha256"],
+                                   expected_revision_id=newer["revision_id"])
+        with self.assertRaisesRegex(ValueError, "changed after review"):
+            self.store.upsert_verified("p", "Due Tuesday.", "d", "B", tuesday, **original)
+        self.assertEqual(self.store.get_verified("p", memory_id, self.docs)["claim"], "Due Friday.")
+
     def test_older_unversioned_memory_and_untracked_text_changes_are_hidden(self):
         backend = self.store.memory
         backend.add("Legacy fact.", user_id="p", metadata={"source_id": "d", "agent": "A"}, infer=False)

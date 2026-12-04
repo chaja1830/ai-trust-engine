@@ -21,7 +21,7 @@ class Memory:
                 and r["source_sha256"] == hashlib.sha256(documents[r["source_id"]].encode()).hexdigest()]
 
     def upsert_verified(self, scope, text, source, agent, document, *, replaces=None, validation=None,
-                        expected_source_sha256=None):
+                        expected_source_sha256=None, expected_revision_id=None):
         key = replaces or str(len(self.rows) + 1)
         row = {"id": key, "claim": text, "source_id": source, "agent": agent,
                "source_sha256": hashlib.sha256(document.encode()).hexdigest()}

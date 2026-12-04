@@ -35,3 +35,23 @@ python benchmark_handover.py --split final --arm improved --data-dir /tmp/p2-han
 ```
 
 To reproduce the before arm, run the same probe with `PYTHONPATH` set to a checkout of `09e5c6c27934b4a71b942b0ba7b5c7d2f4e0599c`. In the probe, attributed calls include the agent, grounding and evidence review generation calls. Embedding calls are outside that count.
+
+## Late replay after an identical document returns
+
+The document hash alone admitted an old write if a source changed and later
+returned to exactly the original content. A controlled adapter test reproduced
+this by saving Friday, then Thursday, then Friday again, and replaying a
+Tuesday write based on the first Friday.
+
+Each actual write now stores a new memory revision ID. The enhanced checkpoint
+records the revision ID it reviewed along with the source hash. It rejects a
+late replacement when either differs. Older records without a revision ID
+remain readable and gain one on the next write. Unchanged, already applied
+writes still return idempotently.
+
+The targeted regression failed before the change and passed afterward. The
+unit suite passed 45/45. A separate run with real Mem0, Qdrant, Ollama 0.40.19
+and the Nomic embedder rejected the late Tuesday write and read back Friday
+under the original memory ID. The storage probe made no agent-generation
+calls. The 21 integration checks and six handover runs above refer to the
+previous P2 implementation snapshot.

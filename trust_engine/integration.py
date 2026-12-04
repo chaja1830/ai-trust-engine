@@ -273,7 +273,8 @@ class Pipeline:
                             prior["claim"], item["claim"], old_document, documents[source]
                         )
             revisions[source] = {**verdict, "prior_id": prior["id"],
-                                 "prior_source_sha256": prior["source_sha256"]}
+                                 "prior_source_sha256": prior["source_sha256"],
+                                 "prior_revision_id": prior.get("revision_id", "")}
         return revisions
 
     def _persist(self, state, output, documents, prior_ids=()):
@@ -291,6 +292,7 @@ class Pipeline:
                 if revision.get("relation") in {"revision", "revalidated"}:
                     replaces = revision["prior_id"]
                     provenance["expected_source_sha256"] = revision["prior_source_sha256"]
+                    provenance["expected_revision_id"] = revision.get("prior_revision_id", "")
                 provenance["validation"] = {
                     "rules": output["attempts"][-1]["assessment"]["rules"],
                     "answer_state": output["evidence_state"],
