@@ -93,3 +93,11 @@ The first holdout invocation used the older reviewer and was interrupted after
 two cases when its development-format failure was already known. Those two
 observations are preserved separately from the fixed-key holdout.
 [Earlier incomplete holdout](evidence/holdout-obsolete-partial.json)
+
+In the post-conflict-fix local smoke, A's evidence and checkpoint passed. B
+loaded the actual A memory ID and accepted Tuesday after retrieving the updated
+document. The workflow failed at draft completion. The reviewer admitted the
+claim but marked factual coverage partial because task-level requirements were
+included in its coverage decision. The next revision narrows that decision to
+factual coverage and continues to check the draft task field independently.
+[Coverage regression trace](evidence/smoke-coverage-regression.json)
