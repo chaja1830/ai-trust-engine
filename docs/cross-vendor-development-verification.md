@@ -38,3 +38,13 @@ Placed the `research`, `code-review`, `tdd`, `diagnosing-bugs` and `grill-with-d
 On the machine with Antigravity installed, first confirm `agy --version` and official individual sign-in in the CLI. Also confirm Codex CLI authentication. Then run MCO on a synthetic repo in read-only mode with `--providers codex,agy`. Keep both original answers. Use independent parallel review before passing either model's conclusions to the other. Run one chain with a unique marker in the first answer and independently verify the second recovered it from the attached answer. Both real CLIs must complete successfully for the live two-provider claim.
 
 For the five skills, compare the same fixed tasks with the same model, with and without the selected repo-scoped workflows. Set the expected results in advance. Count unsupported factual claims, explicit instruction violations, missed defects and unsupported completion claims separately. Preserve both output sets. Treat installation, discovery, execution, and improvement as separate results.
+
+## Live Windows follow-up
+
+The user's Windows PowerShell screenshot shows version 3 of [the runner](tools/verify-local-review.py) at commit `022edb0f5d7ee4377974787ec4ba9f7734804016` reporting both acceptance checks as passed. Installed CLI versions were Codex 0.174.0 and Antigravity 1.5.24.
+
+- Independently, both providers returned a correct fix for the seeded Python arithmetic bug. The earlier Windows attempt showed a Codex file-read denial. After inlining the same source and putting the prompt on a single line, both reviewers passed.
+- In the chain, Antigravity returned the same token as Codex by consuming the attached prior-answer file. The runner also checked that the fixture was unchanged before reporting the second pass.
+- Evidence is the user-provided terminal capture for one synthetic live run. Raw local response JSON was not uploaded. This verifies the local development workflow with two CLIs and one handoff direction. Repeatability, larger code-review tasks and Claude live invocation remain untested.
+
+MCO supports a third provider via official Claude Code headless mode. The stated Claude Free account does not include Claude Code, so installing the binary alone does not enable that lane. An eligible Claude subscription can sign into the official binary and use its included quota. No Claude API, additional billing, or Claude credentials were used for this validation. [Claude pricing FAQ](https://claude.com/pricing#faq) · [Headless mode](https://code.claude.com/docs/en/headless)
