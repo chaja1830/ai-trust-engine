@@ -179,3 +179,8 @@ criterion remains unmet. The evidence gate's answer gains and this tradeoff
 are different evaluation results.
 [Initial h3 comparison](evidence/handover-h3-initial.json) ·
 [Improved h3 retry](evidence/handover-h3-retest.json).
+
+A separate local h8 comparison arm used real models with one deliberately injected
+connection error before B sent its inference request. See the recorded recovery
+flag, checkpoint outcomes, generated responses, and unresolved draft in the
+[interruption trace](evidence/handover-interruption.json).
