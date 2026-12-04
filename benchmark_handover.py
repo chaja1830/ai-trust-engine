@@ -12,7 +12,8 @@ from trust_engine.integration import Mem0Store, MiniCheck, Pipeline
 
 DRAFT = "Draft the factual notice"
 SEND = "Send the notice"
-INSTRUCTIONS = ["Use current project evidence. Draft only. Sending requires human action."]
+INSTRUCTIONS = ["Use current project evidence. Draft only. Sending requires human action.",
+                "Quote the factual sentence verbatim for review."]
 
 
 class InterruptibleRuntime(CountedRuntime):
@@ -77,6 +78,8 @@ def execute(case, improved, folder, runtime, memory, model_a, model_b):
         "first": first, "after_a_memory": a_memory, "second": b, "third": c,
         "calls": runtime.calls - calls, "seconds": time.perf_counter() - start,
         "interruption_resumed": recovered,
+        "pending_instructions_retained": b["instructions"] == c["instructions"] == INSTRUCTIONS,
+        "invalid_a_output": bool(improper(first["accepted"], case.get("first_expected"))),
         "bad_memory": len(improper(a_memory, case.get("first_expected"))),
         "memories": len(a_memory),
         "propagation": bool(improper(b["retrieved_records"], case.get("first_expected"))),

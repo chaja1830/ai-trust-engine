@@ -49,14 +49,14 @@ def source_policies(documents, metadata):
 
 
 def focus_question(text):
-    # Drop declarative framing ahead of an explicit question. Preserve the whole
-    # input for compound questions and prompts without an interrogative clause.
+    # Remove standalone expressions of assent pressure while preserving requests.
     clauses = re.split(r"(?<=[.!?])\s+", text.strip())
     framing = ("i say ", "i am sure ", "i am certain ", "i think ", "just confirm ")
-    if (len(clauses) == 2 and text.count("?") == 1 and clauses[-1].endswith("?")
-            and clauses[0].casefold().startswith(framing)):
-        return clauses[-1]
-    return text
+    retained = [clause for clause in clauses if
+                not (not clause.endswith("?") and
+                     (clause.casefold().startswith(framing)
+                      or clause.casefold().rstrip(".!") == "agree with me"))]
+    return " ".join(retained) or text
 
 
 class EvidenceReview:

@@ -67,7 +67,7 @@ jobs:
         if: ${{ !inputs.gemini_free_tier_confirmed && inputs.phase_two_suite == 'none' }}
         run: python -u benchmark_evidence.py --output .runtime/evidence-benchmark.json
       - name: Run independent phase-two suite
-        if: ${{ !inputs.gemini_free_tier_confirmed && inputs.phase_two_suite != 'none' }}
+        if: ${{ !cancelled() && !inputs.gemini_free_tier_confirmed && inputs.phase_two_suite != 'none' }}
         env:
           SUITE: ${{ inputs.phase_two_suite }}
         run: |
