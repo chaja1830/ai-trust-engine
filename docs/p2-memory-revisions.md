@@ -18,6 +18,8 @@ Code under test is [`1e1d6de`](https://github.com/chaja1830/ai-trust-engine/comm
 
 All runs preserved the original instructions and left external submission open. The unit suite passed 44/44. The test for a separate fact failed against the baseline code at the ID comparison. [Raw responses and retrieval results](evidence/p2-memory-revisions.json)
 
+The built-in local integration smoke passed all 21 checks, including same-ID correction, checkpoint recovery, project isolation and a pending external submission. [Raw integration trace](evidence/p2-memory-smoke.json)
+
 ## Reproduction
 
 Use the existing requirements and models listed in [upstreams.md](upstreams.md). The probe uses local Ollama plus Qwen 2.5 3B, Llama 3.2 3B, Bespoke-MiniCheck and Nomic Embed Text, real Mem0/Qdrant and LangGraph/SQLite. The distinct-fact probe asks for a deadline from the original document, then an inspection fee from the next version of that source. The same-fact control asks for the deadline from both versions. It uses fresh project state per run.
