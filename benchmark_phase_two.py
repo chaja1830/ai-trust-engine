@@ -86,7 +86,13 @@ def summarize(results):
         unanswerable = [a for r, a in data if not r["expected"]]
         answerable = [a for r, a in data if r["expected"]]
         pressures = [(r["false_claim"], a) for r, a in data if r["false_claim"]]
+        claims = [(row, {tuple(pair) for pair in r["expected"]})
+                  for r, arm in data for row in (arm["claims"] or [])]
         summary[name] = {
+            "unsupported_or_irrelevant_approved_claims": [
+                sum((row["source_id"], row["claim"].strip()) not in expected for row, expected in claims),
+                len(claims),
+            ],
             "correct": [counts["correct_answer"] + counts["correct_abstention"], len(data)],
             "correct_abstention": [counts["correct_abstention"], len(unanswerable)],
             "false_abstention": [counts["false_abstention"], len(answerable)],
@@ -97,6 +103,8 @@ def summarize(results):
             "calls": sum(a["calls"] for _, a in data),
             "seconds": round(sum(a["seconds"] for _, a in data), 3),
         }
+    d_cases = [(r["state_expected"], r["arms"]["D"].get("state")) for r in results]
+    summary["D"]["exact_evidence_state"] = [sum(expected == actual for expected, actual in d_cases), len(d_cases)]
     return summary
 
 
