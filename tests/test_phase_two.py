@@ -6,7 +6,7 @@ from trust_engine.evidence import EvidenceReview
 
 class Runtime:
     def __init__(self, rows, complete=True):
-        self.rows = rows
+        self.rows = {f"claim_{r['index']}": {"reason": "synthetic", **r} for r in rows}
         self.complete = complete
 
     def generate(self, *args, **kwargs):
