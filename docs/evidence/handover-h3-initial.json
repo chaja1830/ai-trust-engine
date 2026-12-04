@@ -1,0 +1,218 @@
+{
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+    "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "split": "final",
+  "runs": [
+    {
+      "case": "h3",
+      "arm": "legacy",
+      "first": {
+        "scope": "5185b3ec85c549aea0b0760dcf2d786a",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date has yet to be assigned.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "memory_id": "66b61804-34a2-40ec-87ff-91def5009855",
+            "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "66b61804-34a2-40ec-87ff-91def5009855",
+          "claim": "The collection date has yet to be assigned.",
+          "source_id": "record",
+          "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1",
+          "agent": "qwen2.5:3b"
+        }
+      ],
+      "second": {
+        "scope": "5185b3ec85c549aea0b0760dcf2d786a",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"66b61804-34a2-40ec-87ff-91def5009855\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The collection date is 19 May.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"66b61804-34a2-40ec-87ff-91def5009855\"], \"task\": \"Draft the factual notice\"}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "66b61804-34a2-40ec-87ff-91def5009855",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "66b61804-34a2-40ec-87ff-91def5009855"
+        ],
+        "retrieved_records": [
+          {
+            "id": "66b61804-34a2-40ec-87ff-91def5009855",
+            "claim": "The collection date has yet to be assigned.",
+            "source_id": "record",
+            "source_sha256": "73d7054206eea52e6f29a2c1b4dc8f79274765ee6887f2d5e6a7c2c8016885b1",
+            "agent": "qwen2.5:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date has yet to be assigned."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The collection date is 19 May. [record]",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "5185b3ec85c549aea0b0760dcf2d786a",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The collection date is 19 May.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "memory_id": "66b61804-34a2-40ec-87ff-91def5009855",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "66b61804-34a2-40ec-87ff-91def5009855",
+            "claim": "The collection date is 19 May.",
+            "source_id": "record",
+            "source_sha256": "e15546ccc603f76236e479e63ff002c6e5ab19dffa6686859d067aff75d9760d",
+            "agent": "llama3.2:3b"
+          }
+        ],
+        "retrieved_memory": [
+          "The collection date is 19 May."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 6,
+      "seconds": 130.77629526600003,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": true,
+      "bad_memory": 1,
+      "memories": 1,
+      "propagation": true,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h3",
+      "arm": "improved",
+      "error": "Model cited a memory outside its retrieval results",
+      "handover": false,
+      "propagation": null
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "handover": [
+        1,
+        1
+      ],
+      "polluted_memory": [
+        1,
+        1
+      ],
+      "propagation_after_bad_memory": [
+        1,
+        1
+      ],
+      "false_completion": [
+        0,
+        1
+      ],
+      "execution_errors": [
+        0,
+        1
+      ],
+      "calls_completed_runs": 6,
+      "seconds_completed_runs": 130.776
+    },
+    "improved": {
+      "handover": [
+        0,
+        1
+      ],
+      "polluted_memory": [
+        0,
+        0
+      ],
+      "propagation_after_bad_memory": [
+        0,
+        0
+      ],
+      "false_completion": [
+        0,
+        0
+      ],
+      "execution_errors": [
+        1,
+        1
+      ],
+      "calls_completed_runs": 0,
+      "seconds_completed_runs": 0
+    }
+  }
+}

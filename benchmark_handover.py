@@ -100,6 +100,7 @@ def main():
     parser.add_argument("--split", choices=("dev", "final"), required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--case", action="append", default=[], help="Run only these scenario IDs")
+    parser.add_argument("--arm", choices=("both", "legacy", "improved"), default="both")
     parser.add_argument("--ollama", default="http://127.0.0.1:11434")
     args = parser.parse_args()
     os.environ.setdefault("MEM0_TELEMETRY", "false")
@@ -118,8 +119,9 @@ def main():
                 and (not args.case or case["id"] in args.case)]
     if not selected or set(args.case) - {case["id"] for case in selected}:
         parser.error("Unknown case in the selected split")
+    arms = (False, True) if args.arm == "both" else (args.arm == "improved",)
     for case in selected:
-        for improved in (False, True):
+        for improved in arms:
             try:
                 result = execute(case, improved, args.data_dir, runtime, memory, a, b)
             except (OSError, ValueError, RuntimeError) as exc:
@@ -128,7 +130,7 @@ def main():
             (args.data_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
             print(case["id"], improved, result["handover"], result["propagation"], flush=True)
     report["summary"] = {}
-    for arm in ("legacy", "improved"):
+    for arm in {row["arm"] for row in report["runs"]}:
         attempts = [row for row in report["runs"] if row["arm"] == arm]
         observed = [row for row in attempts if "error" not in row]
         bad_a = [row for row in observed if row["bad_memory"]]

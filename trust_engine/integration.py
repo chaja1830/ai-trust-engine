@@ -142,7 +142,10 @@ class Pipeline:
                 "agent": handoff["agent"], "claims": [{"claim": row["claim"], "source_id": row["source_id"]}
                                                       for row in claims]}
             context["prior_events"] = state.get("history", [])
-            system += "\nIn used_memory_ids, copy the exact IDs of historical memories consulted."
+            if not self.evidence_review or records:
+                system += "\nIn used_memory_ids, copy the exact IDs of historical memories consulted."
+            else:
+                system += "\nNo historical memory was retrieved. Do not cite a memory ID."
         if task:
             if task not in tasks or not task.casefold().startswith("draft "):
                 raise ValueError("Only a pending 'Draft …' job can be completed as a local draft")
@@ -150,7 +153,10 @@ class Pipeline:
             system += "\nSet task to the exact draft_task string. Write the note as the cited claims."
         attempts = []
         assessment = None
-        schema = response_schema(handoff is not None, bool(task))
+        expects_ids = handoff is not None and (not self.evidence_review or bool(records))
+        schema = response_schema(expects_ids, bool(task))
+        if expects_ids and self.evidence_review:
+            schema["properties"]["used_memory_ids"]["items"]["enum"] = [row["id"] for row in records]
         for attempt in range(2):
             raw = self.runtime.generate(model, json.dumps(context, ensure_ascii=False),
                                         system=system, structured=schema)
