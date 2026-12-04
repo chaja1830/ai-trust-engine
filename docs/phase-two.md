@@ -215,3 +215,39 @@ The repository stayed private. Bespoke model terms and upstream links are in
 
 [Actions run 7](https://github.com/chaja1830/ai-trust-engine/actions/runs/47263374817) ·
 [Archived partial CI results](evidence/actions-handover-partial.json).
+
+## Follow-up on factual coverage
+
+The previous reviewer emitted both a supporting explanation and an independent
+completion boolean. On the 19 May case the explanation said that the candidate
+directly answered the question while the boolean was false. The new contract
+maps factual requirements to candidate IDs. The application computes coverage
+after rejecting invalid citations, unsupported claims, and unresolved conflicts.
+An explicit unknown-value statement cannot fill a value requirement. It can
+serve as evidence when the user asks about the status itself. The explicit
+unknown-value guard handles English expressions used by the local suite.
+
+A first real-model run also found that Llama copied a constrained memory UUID
+into its factual claim, citation, and task. The runtime still omits the memory
+field when no record was retrieved. With records present it now validates
+returned IDs against the exact retrieved set after generation. Claims and task
+identifiers continue to be checked separately.
+
+Reproduce the real agent regressions at the current code revision:
+
+```sh
+python -m unittest discover -s tests -v
+python benchmark_handover.py --split final --case h3 --case h8 --arm improved \
+  --data-dir .runtime/coverage-handover
+```
+
+The focused rerun does not replace a fresh independent answer or full handover
+benchmark. No Gemini or Claude API was used.
+
+The real-model follow-up passed both previously failing scenarios. In h3 the
+initial unset value never entered verified memory, B drafted the 19 May notice,
+and C read the updated record. In h8 the injected error interrupted B before
+inference. B resumed from SQLite, drafted the notice using C26, and C retrieved
+the corrected memory. Both runs retained sending as pending. [Focused live
+handover results](evidence/coverage-handover-retest.json) · [Earlier failed
+attempts](evidence/coverage-handover-initial.json).
