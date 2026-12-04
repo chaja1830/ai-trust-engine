@@ -251,3 +251,9 @@ inference. B resumed from SQLite, drafted the notice using C26, and C retrieved
 the corrected memory. Both runs retained sending as pending. [Focused live
 handover results](evidence/coverage-handover-retest.json) · [Earlier failed
 attempts](evidence/coverage-handover-initial.json).
+
+The follow-up also passed five focused real-model verifier checks. The fixed,
+synthetic candidate claims tested a status statement used in response to a
+count, an actual status question, missing and complete multipart answers, and
+conflicting documents. The model call outputs and weight digests are in the
+[verifier control trace](evidence/coverage-regression-controls.json).
