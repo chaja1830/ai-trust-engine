@@ -79,3 +79,20 @@ python run_integration.py --trace .runtime/review-smoke.json
 python benchmark_handover.py --split final --case h3 --case h4 --case h5 --arm improved --data-dir .runtime/review-a
 python benchmark_handover.py --split final --case h6 --case h7 --case h8 --arm improved --data-dir .runtime/review-b
 ```
+
+## P1 completion for the existing regression set
+
+The reviewed P1 code is commit `0145b7e6c67bd9b7fdc9064c1745912f7072445a`.
+All six improved-arm local handover scenarios completed, with zero unsuitable
+memory transfers, zero false task completions, and successful simulated
+interruption recovery. The earlier paired legacy arm remains the comparison
+for the workflow because this run retested the improved arm. Together with
+the 16/16 answers, 21/21 smoke checks and 41/41 unit tests, this closes the
+P1 regression work on the current fixtures. It does not establish wider
+performance, independent holdout success, or external model integration.
+[Handover h3–h5](evidence/cross-review-handover-h3-h5.json) ·
+[Handover h6–h8](evidence/cross-review-handover-h6-h8.json)
+
+The review handoff consists of this file, the unchanged test fixtures, the
+linked raw evidence, and the exact implementation snapshot in
+[trust_engine](https://github.com/chaja1830/ai-trust-engine/tree/0145b7e6c67bd9b7fdc9064c1745912f7072445a/trust_engine).
