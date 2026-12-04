@@ -32,3 +32,28 @@ Read `trust_engine/evidence.py`, `trust_engine/integration.py`, and
 linked in the final execution section. Preserve older evidence when comparing
 results. Gemini and Claude API regression is a separate P5 task and requires
 appropriate authorization.
+
+## Live answer results
+
+The unchanged 16-case answer suite ran locally. The A–D correct totals were
+7/16, 12/16, 13/16, and 16/16 respectively. D improved from 14/16 on the
+previous full recheck, with all six required abstentions and zero incorrect
+approved claims among ten accepted pairs. f4 and f15 also passed a separate
+focused real-model run. Exact evidence states matched 15/16. In f10 the
+oracle expected INSUFFICIENT, while the system recorded REJECTED for an
+invented citation and returned the correct abstention.
+
+D used 43 attributed model calls and 267.4 seconds. C used 30 calls and
+131.4 seconds. The earlier full D run also used 43 calls. Local timing
+differences do not establish a speed improvement.
+
+The real Ollama probe used a 512-token context. A short request stopped
+normally, the long request was rejected with HTTP 400 at the input limit,
+and an artificially capped one-token completion reported `length` and was
+rejected. The test verifies these observed server signals. A token count
+near the context limit would not by itself prove truncation.
+
+[Full answer results](evidence/cross-review-answer-full.json) ·
+[Targeted f4 and f15](evidence/cross-review-f4-f15.json) ·
+[Context probe](evidence/cross-review-context.json) ·
+[Installed dependency versions](evidence/cross-review-packages.txt)
