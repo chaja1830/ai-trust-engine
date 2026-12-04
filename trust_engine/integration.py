@@ -197,6 +197,10 @@ class Pipeline:
         }
 
     def _persist(self, state, output, documents, prior_ids=()):
+        if self.evidence_review and output["evidence_state"] != "SUPPORTED":
+            # Keep partial answers in the checkpoint. The reviewer has not
+            # established that any omitted requirement is safe to persist around.
+            return output
         accepted = []
         for item in output["accepted"]:
             source = item["source_id"]
@@ -232,7 +236,7 @@ class Pipeline:
     def _persist_second(self, state):
         correction = state.get("correction", {})
         docs = {**state["documents"], **correction.get("documents", {})}
-        prior = {r["memory_id"] for r in state["handoff"]["accepted"]}
+        prior = {r["memory_id"] for r in state["handoff"]["accepted"] if "memory_id" in r}
         result = self._persist(state, state["result"], docs, prior)
         return {"result": result, "history": [*state.get("history", []), self._event("second_agent", result)],
                 "open_tasks": result["open_tasks"], "documents": docs,

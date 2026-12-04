@@ -43,3 +43,13 @@ class EvidenceReviewTests(unittest.TestCase):
         self.assertFalse(self.check([], "ERROR")["accepted"])
         self.assertFalse(self.check([{"index": 0, "relevant": True, "contradicts": ["unknown"]}],
                                     "ERROR")["accepted"])
+
+
+    def test_partial_remains_in_checkpoint_without_memory_write(self):
+        from trust_engine.integration import Pipeline
+
+        review = EvidenceReview(Runtime([]), "local")
+        pipeline = Pipeline(None, None, None, "a", "b", evidence_review=review)
+        partial = {"evidence_state": "PARTIAL",
+                   "accepted": [{"source_id": "a", "claim": "Context only"}]}
+        self.assertEqual(pipeline._persist({}, partial, {}), partial)
