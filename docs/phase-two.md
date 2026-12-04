@@ -81,3 +81,15 @@ including model switching.
 [Initial local handover regression](evidence/smoke-initial.json).
 The initial CI reproduced the false rejection, stopping before B.
 [Actions run 6](https://github.com/chaja1830/ai-trust-engine/actions/runs/47262824037)
+
+The fixed-key reviewer subsequently held the same disputed shipment claim with
+state CONFLICTED. C returned Sunday and took 29.5 seconds across two attributed
+calls. D withheld the claim with a traced Saturday counter-source, taking 50.5
+seconds across three attributed calls. This single development case verifies the
+correction and does not establish an overall improvement.
+[Fixed-key conflict retest](evidence/conflict-retest.json)
+
+The first holdout invocation used the older reviewer and was interrupted after
+two cases when its development-format failure was already known. Those two
+observations are preserved separately from the fixed-key holdout.
+[Earlier incomplete holdout](evidence/holdout-obsolete-partial.json)
