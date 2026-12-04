@@ -73,9 +73,9 @@ jobs:
         run: |
           case "$SUITE" in
             evidence-dev|evidence-final)
-              python -u benchmark_phase_two.py --split "${SUITE#evidence-}" --output .runtime/phase-two.json ;;
+              timeout --signal=INT 30m python -u benchmark_phase_two.py --split "${SUITE#evidence-}" --output .runtime/phase-two.json ;;
             handover-dev|handover-final)
-              python -u benchmark_handover.py --split "${SUITE#handover-}" --data-dir .runtime/phase-two-handover ;;
+              timeout --signal=INT 30m python -u benchmark_handover.py --split "${SUITE#handover-}" --data-dir .runtime/phase-two-handover ;;
           esac
       - name: Run Qwen to Gemini synthetic handoff
         if: ${{ inputs.gemini_free_tier_confirmed }}
