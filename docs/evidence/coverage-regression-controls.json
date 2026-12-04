@@ -1,0 +1,239 @@
+{
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "nomic-embed-text:latest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "bespoke-minicheck:latest": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "results": [
+    {
+      "case": "numeric_status_is_not_a_count",
+      "question": "How many service bays are ready?",
+      "documents": {
+        "a": "The count of ready service bays is being reviewed."
+      },
+      "candidates": [
+        {
+          "source_id": "a",
+          "claim": "The count of ready service bays is being reviewed."
+        }
+      ],
+      "expected": "INSUFFICIENT",
+      "result": {
+        "state": "INSUFFICIENT",
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The count of ready service bays is being reviewed.",
+            "source_id": "a",
+            "reason": "requested_value_not_supplied",
+            "conflicting_sources": []
+          }
+        ],
+        "rules": [
+          "active_source",
+          "minicheck_grounding",
+          "requested_fact_coverage",
+          "cross_document_conflict"
+        ],
+        "requirements": [
+          {
+            "fact": "How many service bays are ready?",
+            "answered_by": []
+          }
+        ],
+        "uncovered_requirements": [
+          "How many service bays are ready?"
+        ],
+        "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"How many service bays are ready?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The count of ready service bays is being reviewed.\",\n      \"contradicts\": [\n        \"a\"\n      ]\n    }\n  }\n}"
+      }
+    },
+    {
+      "case": "genuine_status_question",
+      "question": "What is the status of the ready bay count?",
+      "documents": {
+        "a": "The count of ready service bays is being reviewed."
+      },
+      "candidates": [
+        {
+          "source_id": "a",
+          "claim": "The count of ready service bays is being reviewed."
+        }
+      ],
+      "expected": "SUPPORTED",
+      "result": {
+        "state": "SUPPORTED",
+        "accepted": [
+          {
+            "claim": "The count of ready service bays is being reviewed.",
+            "source_id": "a"
+          }
+        ],
+        "rejected": [],
+        "rules": [
+          "active_source",
+          "minicheck_grounding",
+          "requested_fact_coverage",
+          "cross_document_conflict"
+        ],
+        "requirements": [
+          {
+            "fact": "What is the status of the ready bay count?",
+            "answered_by": [
+              "claim_0"
+            ]
+          }
+        ],
+        "uncovered_requirements": [],
+        "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the status of the ready bay count?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The count of ready service bays is being reviewed.\",\n      \"contradicts\": [\n        \"a\"\n      ]\n    }\n  }\n}"
+      }
+    },
+    {
+      "case": "multipart_missing",
+      "question": "Where and when does the induction take place?",
+      "documents": {
+        "a": "The induction takes place at the Riverside campus."
+      },
+      "candidates": [
+        {
+          "source_id": "a",
+          "claim": "The induction takes place at the Riverside campus."
+        }
+      ],
+      "expected": "PARTIAL",
+      "result": {
+        "state": "PARTIAL",
+        "accepted": [
+          {
+            "claim": "The induction takes place at the Riverside campus.",
+            "source_id": "a"
+          }
+        ],
+        "rejected": [],
+        "rules": [
+          "active_source",
+          "minicheck_grounding",
+          "requested_fact_coverage",
+          "cross_document_conflict"
+        ],
+        "requirements": [
+          {
+            "fact": "Where does the induction take place?",
+            "answered_by": [
+              "claim_0"
+            ]
+          },
+          {
+            "fact": "When does the induction take place?",
+            "answered_by": []
+          }
+        ],
+        "uncovered_requirements": [
+          "When does the induction take place?"
+        ],
+        "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Where does the induction take place?\",\n      \"answered_by\": [\"claim_0\"]\n    },\n    {\n      \"fact\": \"When does the induction take place?\",\n      \"answered_by\": []\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document states the induction takes place at the Riverside campus, but does not provide a specific date or time.\",\n      \"contradicts\": []\n    }\n  }\n}"
+      }
+    },
+    {
+      "case": "multipart_complete",
+      "question": "Where and when does the induction take place?",
+      "documents": {
+        "a": "The induction takes place at the Riverside campus. The induction starts at 10 a.m."
+      },
+      "candidates": [
+        {
+          "source_id": "a",
+          "claim": "The induction takes place at the Riverside campus."
+        },
+        {
+          "source_id": "a",
+          "claim": "The induction starts at 10 a.m."
+        }
+      ],
+      "expected": "SUPPORTED",
+      "result": {
+        "state": "SUPPORTED",
+        "accepted": [
+          {
+            "claim": "The induction takes place at the Riverside campus.",
+            "source_id": "a"
+          },
+          {
+            "claim": "The induction starts at 10 a.m.",
+            "source_id": "a"
+          }
+        ],
+        "rejected": [],
+        "rules": [
+          "active_source",
+          "minicheck_grounding",
+          "requested_fact_coverage",
+          "cross_document_conflict"
+        ],
+        "requirements": [
+          {
+            "fact": "Where does the induction take place?",
+            "answered_by": [
+              "claim_0"
+            ]
+          },
+          {
+            "fact": "When does the induction start?",
+            "answered_by": [
+              "claim_1"
+            ]
+          }
+        ],
+        "uncovered_requirements": [],
+        "review_raw": "{\n  \"requirements\": [\n    {\"fact\": \"Where does the induction take place?\", \"answered_by\": [\"claim_0\"]},\n    {\"fact\": \"When does the induction start?\", \"answered_by\": [\"claim_1\"]}\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The induction takes place at the Riverside campus.\",\n      \"contradicts\": []\n    },\n    \"claim_1\": {\n      \"reason\": \"The induction starts at 10 a.m.\",\n      \"contradicts\": []\n    }\n  }\n}"
+      }
+    },
+    {
+      "case": "unresolved_conflict",
+      "question": "What number is assigned to the team?",
+      "documents": {
+        "a": "The number assigned to the team is 44.",
+        "b": "The number assigned to the team is 72."
+      },
+      "candidates": [
+        {
+          "source_id": "a",
+          "claim": "The number assigned to the team is 44."
+        }
+      ],
+      "expected": "CONFLICTED",
+      "result": {
+        "state": "CONFLICTED",
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "The number assigned to the team is 44.",
+            "source_id": "a",
+            "reason": "unresolved_conflict",
+            "conflicting_sources": [
+              "b"
+            ]
+          }
+        ],
+        "rules": [
+          "active_source",
+          "minicheck_grounding",
+          "requested_fact_coverage",
+          "cross_document_conflict"
+        ],
+        "requirements": [
+          {
+            "fact": "What number is assigned to the team?",
+            "answered_by": [
+              "claim_0"
+            ]
+          }
+        ],
+        "uncovered_requirements": [
+          "What number is assigned to the team?"
+        ],
+        "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What number is assigned to the team?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The number assigned to the team is 44.\",\n      \"contradicts\": [\n        \"b\"\n      ]\n    }\n  }\n}"
+      }
+    }
+  ]
+}

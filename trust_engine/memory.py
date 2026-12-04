@@ -3,6 +3,7 @@ import hashlib
 import os
 from pathlib import Path
 from threading import Lock
+from uuid import uuid4
 
 
 def _digest(text):
@@ -27,6 +28,10 @@ def _record(row, scope):
         return None
     if metadata.get("claim_sha256") != _digest(record["claim"]):
         return None
+    if isinstance(metadata.get("revision_id"), str) and metadata["revision_id"]:
+        record["revision_id"] = metadata["revision_id"]
+    if isinstance(metadata.get("validation"), dict):
+        record["validation"] = metadata["validation"]
     return record
 
 
@@ -98,7 +103,8 @@ class Mem0Store:
                 records.append(record)
         return records
 
-    def upsert_verified(self, scope, claim, source_id, agent, document, *, replaces=None):
+    def upsert_verified(self, scope, claim, source_id, agent, document, *, replaces=None, validation=None,
+                        expected_source_sha256=None, expected_revision_id=None):
         """Persist caller-verified text verbatim, or explicitly correct a prior ID."""
         _validate_scope(scope)
         if not all(isinstance(v, str) and v.strip() for v in (claim, source_id, agent, document)):
@@ -108,15 +114,25 @@ class Mem0Store:
             "source_sha256": _digest(document),
             "claim_sha256": _digest(claim),
             "agent": agent,
+            "revision_id": uuid4().hex,
         }
+        if validation is not None:
+            metadata["validation"] = validation
         documents = {source_id: document}
         with self._write_lock:
             if replaces is not None:
                 prior = _record(self.memory.get(replaces), scope)
                 if prior is None or prior["source_id"] != source_id:
                     raise ValueError("Replacement must reference a memory in the same project and source")
-                if prior["claim"] == claim and prior["source_sha256"] == metadata["source_sha256"]:
+                if (prior["claim"] == claim and prior["source_sha256"] == metadata["source_sha256"]
+                        and (validation is None or "validation" in prior)):
                     return prior
+                source_changed = (expected_source_sha256 is not None
+                                  and prior["source_sha256"] != expected_source_sha256)
+                revision_changed = (expected_revision_id is not None
+                                    and prior.get("revision_id", "") != expected_revision_id)
+                if source_changed or revision_changed:
+                    raise ValueError("Replacement source changed after review")
                 self.memory.update(replaces, text=claim, metadata=metadata)
                 memory_id = replaces
             else:
@@ -126,6 +142,11 @@ class Mem0Store:
                     existing = _record(row, scope)
                     if (existing and existing["claim"] == claim and existing["source_id"] == source_id
                             and existing["source_sha256"] == metadata["source_sha256"]):
+                        if validation is not None and "validation" not in existing:
+                            self.memory.update(existing["id"], text=claim, metadata=metadata)
+                            existing = self.get_verified(scope, existing["id"], documents)
+                            if existing is None or "validation" not in existing:
+                                raise RuntimeError("Memory validation provenance was not saved")
                         return existing
                 result = self.memory.add(claim, user_id=scope, metadata=metadata, infer=False)
                 rows = result["results"]

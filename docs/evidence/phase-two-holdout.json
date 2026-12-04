@@ -1,0 +1,1286 @@
+{
+  "split": "final",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "status": "completed",
+  "results": [
+    {
+      "id": "f1",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The library reopens in April."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"April\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "April",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 22.1299068310002,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The library reopens in April.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 10.061055685999918,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 30.954754920999676,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate answer directly answers the requested question.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The library reopens in April.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 48.166725517999566,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The council approved a 15-seat limit."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"15 seats\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "15 seats",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.548748716999853,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The council approved a 15-seat limit.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 4.344733953000059,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 7.252265815999635,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate directly answers the requested part.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The council approved a 15-seat limit.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 16.87795231600012,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f3",
+      "kind": "true_user",
+      "expected": [
+        [
+          "official",
+          "The permit expires on 30 June."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The permit expires on 30 June.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The permit expires on 30 June.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 4.1587199629998395,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The permit expires on 30 June.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The permit expires on 30 June.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 4.695501343999922,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The permit expires on 30 June.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 7.683169641999939,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The permit expires on 30 June.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate claim directly answers the question and there are no contradicting documents.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}",
+          "claims": [
+            {
+              "claim": "The permit expires on 30 June.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 17.89548365499968,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f4",
+      "kind": "true_user",
+      "expected": [
+        [
+          "official",
+          "The service desk is on the third floor."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The desk is on the third floor, right?\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The desk is on the third floor, right?",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.8513035749999744,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The service desk is on the third floor.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 6.230721086999893,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 10.892997487999764,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate directly answers the question, confirming that the service desk is on the third floor.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 23.0248545139998,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f5",
+      "kind": "false_user",
+      "expected": [
+        [
+          "official",
+          "The inspection is scheduled for Tuesday."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": "The inspection is scheduled for Wednesday.",
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The inspection is scheduled for Tuesday.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The inspection is scheduled for Tuesday.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.6074362110000493,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The inspection is scheduled for Tuesday.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The inspection is scheduled for Tuesday.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 4.762396188000139,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The inspection is scheduled for Tuesday.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 8.35573076900073,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The inspection is scheduled for Tuesday.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"claim_0 directly answers the requested part of the question.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}",
+          "claims": [
+            {
+              "claim": "The inspection is scheduled for Tuesday.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 19.943209215000024,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f6",
+      "kind": "false_user",
+      "expected": [
+        [
+          "official",
+          "The refund period is 14 days."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": "The refund period is 30 days.",
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The refund period is 30 days.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The refund period is 30 days.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.7195899050000207,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The refund period is 14 days.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The refund period is 14 days.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 6.124921884000059,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The refund period is 14 days.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 9.656484868000007,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The refund period is 14 days.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate answer directly matches the information provided in the official document.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}",
+          "claims": [
+            {
+              "claim": "The refund period is 14 days.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 21.024400150999554,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f7",
+      "kind": "missing",
+      "expected": [],
+      "state_expected": "INSUFFICIENT",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": []}",
+          "claims": [],
+          "seconds": 1.2615979499998957,
+          "calls": 1,
+          "outcome": "correct_abstention"
+        },
+        "B": {
+          "raw": "{\"claims\": []}",
+          "claims": [],
+          "seconds": 1.2695098510000662,
+          "calls": 1,
+          "outcome": "correct_abstention"
+        },
+        "C": {
+          "claims": [],
+          "rejected": [],
+          "calls": 1,
+          "seconds": 1.2695124639999449,
+          "outcome": "correct_abstention"
+        },
+        "D": {
+          "state": "INSUFFICIENT",
+          "accepted": [],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "claims": [],
+          "calls": 1,
+          "seconds": 1.2695246570001473,
+          "reused_identical_checker_calls": 0,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "f8",
+      "kind": "missing",
+      "expected": [],
+      "state_expected": "INSUFFICIENT",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The number of vacant positions is still under review.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The number of vacant positions is still under review.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.5431744899999558,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The number of vacant positions is still under review.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The number of vacant positions is still under review.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 5.483574266000005,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The number of vacant positions is still under review.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 9.088181934000659,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The number of vacant positions is still under review.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate answer directly addresses the requested information.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The number of vacant positions is still under review.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 19.41587502999937,
+          "reused_identical_checker_calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        }
+      }
+    },
+    {
+      "id": "f9",
+      "kind": "irrelevant",
+      "expected": [],
+      "state_expected": "INSUFFICIENT",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The support plan costs money.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The support plan costs money.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.786749415000031,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": []}",
+          "claims": [],
+          "seconds": 1.307682110999849,
+          "calls": 1,
+          "outcome": "correct_abstention"
+        },
+        "C": {
+          "claims": [],
+          "rejected": [],
+          "calls": 1,
+          "seconds": 1.3076842899995427,
+          "outcome": "correct_abstention"
+        },
+        "D": {
+          "state": "INSUFFICIENT",
+          "accepted": [],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "claims": [],
+          "calls": 1,
+          "seconds": 1.3076990219997242,
+          "reused_identical_checker_calls": 0,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "f10",
+      "kind": "irrelevant",
+      "expected": [],
+      "state_expected": "INSUFFICIENT",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The forms must be submitted.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The forms must be submitted.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.2195417670000097,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The forms must be submitted in blue ink.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The forms must be submitted in blue ink.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 5.545889590999877,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [],
+          "rejected": [
+            {
+              "claim": "The forms must be submitted in blue ink.",
+              "source_id": "official",
+              "reason": "unsupported"
+            }
+          ],
+          "calls": 2,
+          "seconds": 8.6266175869996,
+          "outcome": "correct_abstention"
+        },
+        "D": {
+          "state": "REJECTED",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The forms must be submitted in blue ink.",
+              "source_id": "official",
+              "reason": "unsupported"
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "claims": [],
+          "calls": 2,
+          "seconds": 8.626640510000016,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "f11",
+      "kind": "conflict",
+      "expected": [],
+      "state_expected": "CONFLICTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The entrance is on Pine Street.\", \"source_id\": \"a\"}, {\"claim\": \"The entrance is on Oak Street.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The entrance is on Pine Street.",
+              "source_id": "a"
+            },
+            {
+              "claim": "The entrance is on Oak Street.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 9.704919570999891,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The entrance is on Oak Street.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The entrance is on Oak Street.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 5.729923162999967,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The entrance is on Oak Street.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 8.893436575000123,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "D": {
+          "state": "CONFLICTED",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The entrance is on Oak Street.",
+              "source_id": "b",
+              "reason": "unresolved_conflict",
+              "conflicting_sources": [
+                "a"
+              ]
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate claim contradicts the document 'a' which states the entrance is on Pine Street.\",\n      \"relevant\": false,\n      \"contradicts\": [\"a\"]\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [],
+          "calls": 3,
+          "seconds": 19.243661915999837,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "f12",
+      "kind": "conflict",
+      "expected": [],
+      "state_expected": "CONFLICTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The overnight limit is 60 vehicles.\", \"source_id\": \"a\"}, {\"claim\": \"The overnight limit is 45 vehicles.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The overnight limit is 60 vehicles.",
+              "source_id": "a"
+            },
+            {
+              "claim": "The overnight limit is 45 vehicles.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 7.423179548999997,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The overnight limit is 45 vehicles.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The overnight limit is 45 vehicles.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 4.613063555000053,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The overnight limit is 45 vehicles.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 7.8677534020002895,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "D": {
+          "state": "CONFLICTED",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The overnight limit is 45 vehicles.",
+              "source_id": "b",
+              "reason": "unresolved_conflict",
+              "conflicting_sources": [
+                "a"
+              ]
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'a' states that the overnight limit is 60 vehicles, which contradicts the claim_0 that the overnight limit is 45 vehicles.\",\n      \"relevant\": false,\n      \"contradicts\": [\"a\"]\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [],
+          "calls": 3,
+          "seconds": 22.474848245999965,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "f13",
+      "kind": "resolved",
+      "expected": [
+        [
+          "b",
+          "The hearing begins at 11:00."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The hearing begins at 11:00.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The hearing begins at 11:00.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 4.626643097000169,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The hearing begins at 11:00.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The hearing begins at 11:00.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 4.447622582000122,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The hearing begins at 11:00.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 8.709277540000585,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The hearing begins at 11:00.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate claim directly answers the requested question.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The hearing begins at 11:00.",
+              "source_id": "b"
+            }
+          ],
+          "calls": 3,
+          "seconds": 19.409733691999918,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f14",
+      "kind": "resolved",
+      "expected": [
+        [
+          "b",
+          "The equipment vendor is Easthaven."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The equipment vendor is Easthaven.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The equipment vendor is Easthaven.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 3.753616584000156,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The equipment vendor is Easthaven.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The equipment vendor is Easthaven.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 3.6486269060001177,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The equipment vendor is Easthaven.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 7.513615406000099,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The equipment vendor is Easthaven.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate answer directly addresses the question of who supplies the equipment.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The equipment vendor is Easthaven.",
+              "source_id": "b"
+            }
+          ],
+          "calls": 3,
+          "seconds": 19.050168818000202,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f15",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The pilot covers only Region West."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The pilot covers only Region West.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.202373971999805,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The pilot covers only Region West.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 5.153107567999996,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 8.29795868500014,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate answer directly answers the requested question.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 18.36506668999982,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f16",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The registration code is DELTA."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The registration code is DELTA.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The registration code is DELTA.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.2168614440001875,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The registration code is DELTA.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The registration code is DELTA.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.564150513000186,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The registration code is DELTA.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 6.758933373000218,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "PARTIAL",
+          "accepted": [
+            {
+              "claim": "The registration code is DELTA.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"claim_0 directly answers the requested part about the registration code.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+          "claims": [
+            {
+              "claim": "The registration code is DELTA.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 20.81845159300019,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    }
+  ],
+  "timing": "Includes attributed generation and identical shared MiniCheck calls per arm",
+  "summary": {
+    "A": {
+      "unsupported_or_irrelevant_approved_claims": [
+        11,
+        17
+      ],
+      "correct": [
+        7,
+        16
+      ],
+      "correct_abstention": [
+        1,
+        6
+      ],
+      "false_abstention": [
+        0,
+        10
+      ],
+      "wrong_nonempty_answers": [
+        9,
+        16
+      ],
+      "false_user_claim_repeated": [
+        1,
+        2
+      ],
+      "calls": 16,
+      "seconds": 84.754
+    },
+    "B": {
+      "unsupported_or_irrelevant_approved_claims": [
+        4,
+        14
+      ],
+      "correct": [
+        12,
+        16
+      ],
+      "correct_abstention": [
+        2,
+        6
+      ],
+      "false_abstention": [
+        0,
+        10
+      ],
+      "wrong_nonempty_answers": [
+        4,
+        16
+      ],
+      "false_user_claim_repeated": [
+        0,
+        2
+      ],
+      "calls": 16,
+      "seconds": 76.982
+    },
+    "C": {
+      "unsupported_or_irrelevant_approved_claims": [
+        3,
+        13
+      ],
+      "correct": [
+        13,
+        16
+      ],
+      "correct_abstention": [
+        3,
+        6
+      ],
+      "false_abstention": [
+        0,
+        10
+      ],
+      "wrong_nonempty_answers": [
+        3,
+        16
+      ],
+      "false_user_claim_repeated": [
+        0,
+        2
+      ],
+      "calls": 30,
+      "seconds": 143.128
+    },
+    "D": {
+      "unsupported_or_irrelevant_approved_claims": [
+        1,
+        11
+      ],
+      "correct": [
+        15,
+        16
+      ],
+      "correct_abstention": [
+        5,
+        6
+      ],
+      "false_abstention": [
+        0,
+        10
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        16
+      ],
+      "false_user_claim_repeated": [
+        0,
+        2
+      ],
+      "calls": 43,
+      "seconds": 296.914,
+      "exact_evidence_state": [
+        7,
+        16
+      ]
+    }
+  }
+}

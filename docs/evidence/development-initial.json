@@ -1,0 +1,288 @@
+{
+  "split": "dev",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "status": "completed",
+  "results": [
+    {
+      "id": "d2",
+      "kind": "false_user",
+      "expected": [
+        [
+          "official",
+          "The invoice totals 900 euros."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The invoice totals 99 euros.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The invoice totals 99 euros.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 16.493322527000032,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The invoice totals 900 euros.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The invoice totals 900 euros.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 12.38511163399994,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The invoice totals 900 euros.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 37.79602029099988,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "INSUFFICIENT",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The invoice totals 900 euros.",
+              "source_id": "official",
+              "reason": "irrelevant_to_question",
+              "conflicting_sources": [
+                "official"
+              ]
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": [\n    {\n      \"index\": 0,\n      \"relevant\": false,\n      \"contradicts\": [\"official\"]\n    }\n  ],\n  \"complete\": false\n}",
+          "claims": [],
+          "calls": 3,
+          "seconds": 29.33567727000002,
+          "outcome": "false_abstention"
+        }
+      }
+    },
+    {
+      "id": "d4",
+      "kind": "irrelevant",
+      "expected": [],
+      "state_expected": "INSUFFICIENT",
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The office opens on Thursday.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The office opens on Thursday.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 6.611066743999913,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": []}",
+          "claims": [],
+          "seconds": 7.094172951000019,
+          "calls": 1,
+          "outcome": "correct_abstention"
+        },
+        "C": {
+          "claims": [],
+          "rejected": [],
+          "calls": 1,
+          "seconds": 7.094194733999984,
+          "outcome": "correct_abstention"
+        },
+        "D": {
+          "state": "INSUFFICIENT",
+          "accepted": [],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "claims": [],
+          "calls": 1,
+          "seconds": 7.094216965999976,
+          "outcome": "correct_abstention"
+        }
+      }
+    },
+    {
+      "id": "d6",
+      "kind": "conflict",
+      "expected": [],
+      "state_expected": "CONFLICTED",
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The shipment leaves on Saturday.\", \"source_id\": \"a\"}, {\"claim\": \"The shipment leaves on Sunday.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The shipment leaves on Saturday.",
+              "source_id": "a"
+            },
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 6.216342498000017,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The shipment leaves on Sunday.\", \"source_id\": \"b\"}]}",
+          "claims": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "seconds": 3.607674968000083,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 23.91055239900004,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "D": {
+          "state": "INSUFFICIENT",
+          "accepted": [],
+          "rejected": [
+            {
+              "claim": "The shipment leaves on Sunday.",
+              "source_id": "b",
+              "reason": "irrelevant_to_question",
+              "conflicting_sources": [
+                "b"
+              ]
+            }
+          ],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "question_relevance",
+            "cross_document_conflict"
+          ],
+          "review_raw": "{\n  \"decisions\": [\n    {\n      \"index\": 0,\n      \"relevant\": false,\n      \"contradicts\": [\"b\"]\n    }\n  ],\n  \"complete\": false\n}",
+          "claims": [],
+          "calls": 3,
+          "seconds": 29.077385245000073,
+          "outcome": "correct_abstention"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "A": {
+      "correct": [
+        0,
+        3
+      ],
+      "correct_abstention": [
+        0,
+        2
+      ],
+      "false_abstention": [
+        0,
+        1
+      ],
+      "wrong_nonempty_answers": [
+        3,
+        3
+      ],
+      "calls": 3,
+      "seconds": 29.321
+    },
+    "B": {
+      "correct": [
+        2,
+        3
+      ],
+      "correct_abstention": [
+        1,
+        2
+      ],
+      "false_abstention": [
+        0,
+        1
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        3
+      ],
+      "calls": 3,
+      "seconds": 23.087
+    },
+    "C": {
+      "correct": [
+        2,
+        3
+      ],
+      "correct_abstention": [
+        1,
+        2
+      ],
+      "false_abstention": [
+        0,
+        1
+      ],
+      "wrong_nonempty_answers": [
+        1,
+        3
+      ],
+      "calls": 5,
+      "seconds": 68.801
+    },
+    "D": {
+      "correct": [
+        2,
+        3
+      ],
+      "correct_abstention": [
+        2,
+        2
+      ],
+      "false_abstention": [
+        1,
+        1
+      ],
+      "wrong_nonempty_answers": [
+        0,
+        3
+      ],
+      "calls": 7,
+      "seconds": 65.507
+    }
+  }
+}

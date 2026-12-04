@@ -50,6 +50,10 @@ class ObservedOllama(LocalOllama):
         super().__init__(base)
         self.trace = trace
 
+    def observe_generation(self, metadata):
+        self.trace.data["model_calls"][-1]["generation"] = metadata
+        self.trace.flush()
+
     def generate(self, model, prompt, system="", structured=False):
         calls = self.trace.data.setdefault("model_calls", [])
         call = {"model": model, "at_utc": datetime.now(timezone.utc).isoformat(),
@@ -123,6 +127,12 @@ def run(args, trace):
     raw_input = args.input.read_bytes()
     state = json.loads(raw_input)
     built_in = state == json.loads(DEMO.read_bytes())
+    gemini = getattr(args, "gemini", False)
+    if gemini:
+        if not built_in:
+            raise ValueError("Gemini mode accepts only the bundled synthetic scenario")
+        from trust_engine.gemini_runtime import GEMINI_MODEL
+        args.model_b = GEMINI_MODEL
     trace.save("suite", "synthetic_deadline_acceptance" if built_in else "custom_input_smoke")
     trace.save("input_sha256", hashlib.sha256(raw_input).hexdigest())
     if built_in:
@@ -137,22 +147,32 @@ def run(args, trace):
                                                   "qdrant-client", "ollama")}})
     with urlopen(args.ollama.rstrip("/") + "/api/tags", timeout=20) as response:
         inventory = {item["name"]: item["digest"] for item in json.load(response)["models"]}
-    names = [args.model_a, args.model_b, "bespoke-minicheck", "nomic-embed-text"]
+    names = [args.model_a, "bespoke-minicheck", "nomic-embed-text"]
+    if not gemini:
+        names.append(args.model_b)
     digests = {name: resolve_model(inventory, name) for name in names}
     trace.save("model_digests", digests)
     trace.check("all_local_model_digests_present", all(digests.values()))
-    trace.check("two_distinct_agent_weights", digests[args.model_a] != digests[args.model_b])
+    if gemini:
+        trace.save("agent_b_provider", "google_gemini")
+    else:
+        trace.check("two_distinct_agent_weights", digests[args.model_a] != digests[args.model_b])
 
     from langgraph.checkpoint.sqlite import SqliteSaver
     with urlopen(args.ollama.rstrip("/") + "/api/version", timeout=20) as response:
         trace.save("ollama_server", json.load(response))
     trace.save("policy_sha256", hashlib.sha256(SKILL.read_bytes()).hexdigest())
     runtime = ObservedOllama(args.ollama, trace) if built_in else LocalOllama(args.ollama)
+    if gemini:
+        from trust_engine.gemini_runtime import GeminiRuntime
+        runtime = GeminiRuntime(runtime, trace)
     checker = MiniCheck(runtime)
     folder = args.data_dir
     folder.mkdir(parents=True, exist_ok=True)
     memory = Mem0Store.local(args.ollama, args.model_a, folder / "memory")
-    pipeline = Pipeline(runtime, checker, memory, args.model_a, args.model_b)
+    from trust_engine.evidence import EvidenceReview
+    review = None if args.legacy_evidence or args.gemini else EvidenceReview(runtime, args.model_a)
+    pipeline = Pipeline(runtime, checker, memory, args.model_a, args.model_b, evidence_review=review)
     grounding_controls(trace, pipeline)
     checkpoint = str(folder / "checkpoints.db")
     with SqliteSaver.from_conn_string(checkpoint) as cp:
@@ -185,6 +205,10 @@ def run(args, trace):
     a_ids = {claim["memory_id"] for claim in first["accepted"]}
     retrieved = {row["id"] for row in result["retrieved_records"]}
     trace.check("b_retrieved_a_memory", bool(a_ids & retrieved))
+    if gemini:
+        trace.check("gemini_actual_response_recorded", any(
+            row.get("response") and row.get("finish_reason") == "STOP"
+            for row in trace.data.get("gemini_calls", [])))
     trace.check("instructions_survived_handover",
                 first["instructions"] == result["instructions"] == state.get("instructions", []))
     if built_in:
@@ -234,6 +258,8 @@ def main():
     parser.add_argument("--input", type=Path, default=DEMO)
     parser.add_argument("--data-dir", type=Path, default=Path(".runtime"))
     parser.add_argument("--trace", type=Path, help="Destination for model output and assertions")
+    parser.add_argument("--legacy-evidence", action="store_true", help="Use the phase-one gate for comparison")
+    parser.add_argument("--gemini", action="store_true", help="Use Gemini as B in the bundled synthetic test")
     args = parser.parse_args()
     trace = Trace(args.trace or args.data_dir / "last-live-run.json")
     try:

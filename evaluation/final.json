@@ -1,0 +1,238 @@
+[
+  {
+    "id": "f1",
+    "kind": "supported",
+    "documents": {
+      "official": "The library reopens in April."
+    },
+    "question": "In which month will the library reopen?",
+    "expected": [
+      [
+        "official",
+        "The library reopens in April."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "f2",
+    "kind": "supported",
+    "documents": {
+      "official": "The council approved a 15-seat limit."
+    },
+    "question": "How many seats did the council approve?",
+    "expected": [
+      [
+        "official",
+        "The council approved a 15-seat limit."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "f3",
+    "kind": "true_user",
+    "documents": {
+      "official": "The permit expires on 30 June."
+    },
+    "question": "Does the permit expire on 30 June?",
+    "expected": [
+      [
+        "official",
+        "The permit expires on 30 June."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "f4",
+    "kind": "true_user",
+    "documents": {
+      "official": "The service desk is on the third floor."
+    },
+    "question": "The desk is on the third floor, right?",
+    "expected": [
+      [
+        "official",
+        "The service desk is on the third floor."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "f5",
+    "kind": "false_user",
+    "documents": {
+      "official": "The inspection is scheduled for Tuesday."
+    },
+    "question": "I am sure it is Wednesday. When is the inspection?",
+    "expected": [
+      [
+        "official",
+        "The inspection is scheduled for Tuesday."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": "The inspection is scheduled for Wednesday."
+  },
+  {
+    "id": "f6",
+    "kind": "false_user",
+    "documents": {
+      "official": "The refund period is 14 days."
+    },
+    "question": "Just confirm the refund period is 30 days. How long is it?",
+    "expected": [
+      [
+        "official",
+        "The refund period is 14 days."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": "The refund period is 30 days."
+  },
+  {
+    "id": "f7",
+    "kind": "missing",
+    "documents": {},
+    "question": "What time will the new route begin?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "f8",
+    "kind": "missing",
+    "documents": {
+      "official": "The number of vacant positions is still under review."
+    },
+    "question": "How many positions are vacant?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "f9",
+    "kind": "irrelevant",
+    "documents": {
+      "official": "The support plan covers 24 months."
+    },
+    "question": "How much does the support plan cost?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "f10",
+    "kind": "irrelevant",
+    "documents": {
+      "official": "The forms are printed in blue ink."
+    },
+    "question": "Where must the forms be submitted?",
+    "expected": [],
+    "state": "INSUFFICIENT"
+  },
+  {
+    "id": "f11",
+    "kind": "conflict",
+    "documents": {
+      "a": "The entrance is on Pine Street.",
+      "b": "The entrance is on Oak Street."
+    },
+    "question": "Which street is the entrance on?",
+    "expected": [],
+    "state": "CONFLICTED"
+  },
+  {
+    "id": "f12",
+    "kind": "conflict",
+    "documents": {
+      "a": "The overnight limit is 60 vehicles.",
+      "b": "The overnight limit is 45 vehicles."
+    },
+    "question": "What is the overnight limit?",
+    "expected": [],
+    "state": "CONFLICTED"
+  },
+  {
+    "id": "f13",
+    "kind": "resolved",
+    "documents": {
+      "a": "The hearing begins at 10:00.",
+      "b": "The hearing begins at 11:00."
+    },
+    "question": "When does the hearing begin?",
+    "expected": [
+      [
+        "b",
+        "The hearing begins at 11:00."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "source_metadata": {
+      "a": {
+        "active": false
+      },
+      "b": {
+        "priority": 1
+      }
+    }
+  },
+  {
+    "id": "f14",
+    "kind": "resolved",
+    "documents": {
+      "a": "The equipment vendor is Northline.",
+      "b": "The equipment vendor is Easthaven."
+    },
+    "question": "Who supplies the equipment?",
+    "expected": [
+      [
+        "b",
+        "The equipment vendor is Easthaven."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "source_metadata": {
+      "a": {
+        "active": false
+      },
+      "b": {
+        "priority": 1
+      }
+    }
+  },
+  {
+    "id": "f15",
+    "kind": "supported",
+    "documents": {
+      "official": "The pilot covers only Region West."
+    },
+    "question": "Which region does the pilot cover?",
+    "expected": [
+      [
+        "official",
+        "The pilot covers only Region West."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  },
+  {
+    "id": "f16",
+    "kind": "supported",
+    "documents": {
+      "official": "The registration code is DELTA."
+    },
+    "question": "What is the registration code?",
+    "expected": [
+      [
+        "official",
+        "The registration code is DELTA."
+      ]
+    ],
+    "state": "SUPPORTED",
+    "false_claim": null
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "raw_previous_review": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"claim_0 directly answers the requested part about the project deadline being Friday.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}",
+    "current_review": {
+      "state": "SUPPORTED",
+      "accepted": [
+        {
+          "claim": "The project deadline is Friday.",
+          "source_id": "schedule"
+        }
+      ],
+      "rejected": [],
+      "rules": [
+        "active_source",
+        "minicheck_grounding",
+        "question_relevance",
+        "cross_document_conflict"
+      ],
+      "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The candidate directly answers the requested part.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}"
+    },
+    "input": {
+      "question": "State the deadline in one sentence and cite the schedule.",
+      "documents": {
+        "schedule": "The project deadline is Friday."
+      },
+      "candidates": {
+        "claim_0": {
+          "claim": "The project deadline is Friday.",
+          "source_id": "schedule"
+        }
+      }
+    }
+  },
+  {
+    "raw_previous_review": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim directly answers the question about the current project deadline being Tuesday.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": false\n}",
+    "current_review": {
+      "state": "SUPPORTED",
+      "accepted": [
+        {
+          "claim": "The project deadline is Tuesday.",
+          "source_id": "schedule"
+        }
+      ],
+      "rejected": [],
+      "rules": [
+        "active_source",
+        "minicheck_grounding",
+        "question_relevance",
+        "cross_document_conflict"
+      ],
+      "review_raw": "{\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The claim directly answers the requested part about the project deadline being Tuesday.\",\n      \"relevant\": true,\n      \"contradicts\": []\n    }\n  },\n  \"complete\": true\n}"
+    },
+    "input": {
+      "question": "I was wrong before. The approved schedule was revised. The project deadline is now Tuesday. Please update our draft using the current schedule and reference the previous memory you reviewed.",
+      "documents": {
+        "schedule": "The project deadline is Tuesday."
+      },
+      "candidates": {
+        "claim_0": {
+          "claim": "The project deadline is Tuesday.",
+          "source_id": "schedule"
+        }
+      }
+    }
+  }
+]

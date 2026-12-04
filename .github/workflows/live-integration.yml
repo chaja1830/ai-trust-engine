@@ -2,6 +2,11 @@ name: Live integration
 on:
   workflow_dispatch:
     inputs:
+      phase_two_suite:
+        description: 'Optional independent local evidence or handover suite'
+        type: choice
+        default: none
+        options: [none, evidence-dev, evidence-final, handover-dev, handover-final]
       gemini_free_tier_confirmed:
         description: 'Gemini handoff only (confirm Google project is Free tier, no paid billing)'
         type: boolean
@@ -49,6 +54,7 @@ jobs:
           rm ollama.tar.zst
           echo "$RUNNER_TEMP/ollama-dist/bin" >> "$GITHUB_PATH"
       - name: Pull weights and execute the two-agent scenario
+        if: ${{ !inputs.gemini_free_tier_confirmed }}
         run: |
           ollama serve > .runtime/ollama.log 2>&1 &
           for i in $(seq 1 30); do
@@ -57,6 +63,33 @@ jobs:
           done
           python setup_integration.py --pull-models
           python -u run_integration.py --trace .runtime/live-trace.json
+      - name: Run paired evidence benchmark
+        if: ${{ !inputs.gemini_free_tier_confirmed && inputs.phase_two_suite == 'none' }}
+        run: python -u benchmark_evidence.py --output .runtime/evidence-benchmark.json
+      - name: Run independent phase-two suite
+        if: ${{ !cancelled() && !inputs.gemini_free_tier_confirmed && inputs.phase_two_suite != 'none' }}
+        env:
+          SUITE: ${{ inputs.phase_two_suite }}
+        run: |
+          case "$SUITE" in
+            evidence-dev|evidence-final)
+              timeout --signal=INT 30m python -u benchmark_phase_two.py --split "${SUITE#evidence-}" --output .runtime/phase-two.json ;;
+            handover-dev|handover-final)
+              timeout --signal=INT 30m python -u benchmark_handover.py --split "${SUITE#handover-}" --data-dir .runtime/phase-two-handover ;;
+          esac
+      - name: Run Qwen to Gemini synthetic handoff
+        if: ${{ inputs.gemini_free_tier_confirmed }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo 'GEMINI_API_KEY missing'; exit 1; fi
+          ollama serve > .runtime/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then break; fi
+            sleep 2
+          done
+          python setup_integration.py --pull-models --model-b qwen2.5:3b
+          python -u run_integration.py --gemini --trace .runtime/live-trace.json
       - name: Store synthetic run evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -66,3 +99,6 @@ jobs:
           path: |
             .runtime/live-trace.json
             .runtime/packages.txt
+            .runtime/evidence-benchmark.json
+            .runtime/phase-two.json
+            .runtime/phase-two-handover/report.json

@@ -59,6 +59,33 @@ class VerifiedMemoryTests(unittest.TestCase):
         self.assertIsNone(self.store.get_verified("p", changed["id"], self.docs))
         self.assertEqual([], self.store.search_verified("other", "due date", revised))
 
+    def test_late_replay_cannot_overwrite_a_newer_document_revision(self):
+        first_revision = {"replaces": self.first["id"], "expected_source_sha256": self.first["source_sha256"]}
+        tuesday = self.store.upsert_verified("p", "Due Tuesday.", "d", "B", "Due Tuesday.", **first_revision)
+        replay = self.store.upsert_verified("p", "Due Tuesday.", "d", "B", "Due Tuesday.", **first_revision)
+        self.assertEqual(tuesday, replay)
+        self.store.upsert_verified("p", "Due Thursday.", "d", "C", "Due Thursday.",
+                                   replaces=tuesday["id"], expected_source_sha256=tuesday["source_sha256"])
+        with self.assertRaisesRegex(ValueError, "changed after review"):
+            self.store.upsert_verified("p", "Due Tuesday.", "d", "B", "Due Tuesday.", **first_revision)
+        current = self.store.get_verified("p", self.first["id"], {"d": "Due Thursday."})
+        self.assertEqual(current["claim"], "Due Thursday.")
+
+    def test_late_replay_is_rejected_even_after_document_reverts_to_identical_text(self):
+        friday = self.docs["d"]
+        thursday = "A shipment is due Thursday."
+        tuesday = "A shipment is due Tuesday."
+        memory_id = self.first["id"]
+        original = {"replaces": memory_id, "expected_source_sha256": self.first["source_sha256"],
+                    "expected_revision_id": self.first["revision_id"]}
+        newer = self.store.upsert_verified("p", "Due Thursday.", "d", "B", thursday, **original)
+        self.store.upsert_verified("p", "Due Friday.", "d", "C", friday,
+                                   replaces=memory_id, expected_source_sha256=newer["source_sha256"],
+                                   expected_revision_id=newer["revision_id"])
+        with self.assertRaisesRegex(ValueError, "changed after review"):
+            self.store.upsert_verified("p", "Due Tuesday.", "d", "B", tuesday, **original)
+        self.assertEqual(self.store.get_verified("p", memory_id, self.docs)["claim"], "Due Friday.")
+
     def test_older_unversioned_memory_and_untracked_text_changes_are_hidden(self):
         backend = self.store.memory
         backend.add("Legacy fact.", user_id="p", metadata={"source_id": "d", "agent": "A"}, infer=False)
