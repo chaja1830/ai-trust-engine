@@ -1,5 +1,6 @@
 """Run a read-only Codex + Antigravity smoke test against synthetic input."""
 
+import ast
 import hashlib
 import json
 import os
@@ -48,13 +49,38 @@ def answers(payload):
     }
 
 
+def correct_return(answer):
+    lines = answer.strip().splitlines()
+    if lines and lines[0].lower() in {"```python", "```py", "```"} and lines[-1] == "```":
+        lines = lines[1:-1]
+    try:
+        statements = ast.parse("\n".join(lines).strip()).body
+    except SyntaxError:
+        return False
+    if len(statements) != 1 or not isinstance(statements[0], ast.Return):
+        return False
+    expression = statements[0].value
+    return (
+        isinstance(expression, ast.BinOp)
+        and isinstance(expression.op, ast.Mult)
+        and isinstance(expression.left, ast.Name)
+        and isinstance(expression.right, ast.Name)
+        and {expression.left.id, expression.right.id} == {"price", "count"}
+    )
+
+
 def main():
-    tools = {name: shutil.which(name) for name in ("npm", "codex", "agy")}
+    env = os.environ.copy()
+    local_app_data = env.get("LOCALAPPDATA")
+    if os.name == "nt" and local_app_data:
+        agy_bin = Path(local_app_data) / "agy" / "bin"
+        if (agy_bin / "agy.exe").is_file():
+            env["PATH"] = env.get("PATH", "") + os.pathsep + str(agy_bin)
+    tools = {name: shutil.which(name, path=env.get("PATH")) for name in ("npm", "codex", "agy")}
     missing = [name for name, path in tools.items() if path is None]
     if missing:
         raise RuntimeError("Not found on this terminal's PATH: " + ", ".join(missing))
 
-    env = os.environ.copy()
     for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY",
                 "GOOGLE_APPLICATION_CREDENTIALS", "ANTHROPIC_API_KEY"):
         env.pop(key, None)
@@ -99,14 +125,16 @@ def main():
               "--execution-mode", "read_only", "--target-paths", "review_fixture.py",
               "--invocation-hard-timeout", "45", "--review-hard-timeout", "110", "--json"]
     code, independent = check(mco, "independent", review + [
-        "--prompt", "Synthetic review. Read review_fixture.py. Return the corrected return "
-        "statement for subtotal only. Do not write files.",
+        "--prompt", "Synthetic review. Review the inline code below. Return only the corrected "
+        "return statement for subtotal. Use only this prompt; do not read or write files.\n\n"
+        + original.decode("utf-8"),
     ], folder, env)
     raw = answers(independent)
     if code or set(raw) != {"codex", "agy"}:
         raise RuntimeError("Independent review did not return both provider answers.")
-    if any("price*count" not in "".join(answer.split()) for answer in raw.values()):
-        raise RuntimeError("Both reviewers did not identify the seeded formula defect.")
+    incorrect = [provider for provider, answer in raw.items() if not correct_return(answer)]
+    if incorrect:
+        raise RuntimeError("Formula check did not pass for: " + ", ".join(incorrect))
     print("PASS: Both independent reviewers identified the seeded bug.", flush=True)
 
     marker = "trust-" + secrets.token_hex(8)
@@ -115,7 +143,8 @@ def main():
         "agy": "Read the previous answer from the attached file. Output only the marker it contains.",
     })
     code, chained = check(mco, "chain", review + [
-        "--chain", "--perspectives-json", perspectives,
+        "--chain", "--result-mode", "both", "--artifact-base", str(fixture / ".handoff"),
+        "--perspectives-json", perspectives,
         "--prompt", "Read-only synthetic handoff check. Follow the instructions for your stage.",
     ], folder, env)
     raw = answers(chained)
