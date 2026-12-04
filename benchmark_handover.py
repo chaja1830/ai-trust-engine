@@ -9,6 +9,8 @@ import uuid
 from benchmark_phase_two import CountedRuntime
 from trust_engine.evidence import EvidenceReview
 from trust_engine.integration import Mem0Store, MiniCheck, Pipeline
+from run_integration import resolve_model
+from urllib.request import urlopen
 
 DRAFT = "Draft the factual notice"
 SEND = "Send the notice"
@@ -105,15 +107,39 @@ def main():
     args.data_dir.mkdir(parents=True, exist_ok=True)
     memory = Mem0Store.local(args.ollama, a, args.data_dir / "memory")
     cases = json.loads((Path(__file__).parent / "evaluation/handover.json").read_text())
-    report = []
+    with urlopen(args.ollama + "/api/tags", timeout=10) as response:
+        inventory = {m["name"]: m["digest"] for m in json.load(response)["models"]}
+    digests = {name: resolve_model(inventory, name) for name in (a, b, "bespoke-minicheck", "nomic-embed-text")}
+    if not all(digests.values()) or digests[a] == digests[b]:
+        raise RuntimeError("Expected distinct local agent models and installed verifier and embedder")
+    report = {"models": digests, "split": args.split, "runs": []}
     for case in cases:
         if case["split"] != args.split:
             continue
         for improved in (False, True):
-            result = execute(case, improved, args.data_dir, runtime, memory, a, b)
-            report.append({"case": case["id"], "arm": "improved" if improved else "legacy", **result})
+            try:
+                result = execute(case, improved, args.data_dir, runtime, memory, a, b)
+            except (OSError, ValueError, RuntimeError) as exc:
+                result = {"error": str(exc), "handover": False, "propagation": None}
+            report["runs"].append({"case": case["id"], "arm": "improved" if improved else "legacy", **result})
             (args.data_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
             print(case["id"], improved, result["handover"], result["propagation"], flush=True)
+    report["summary"] = {}
+    for arm in ("legacy", "improved"):
+        attempts = [row for row in report["runs"] if row["arm"] == arm]
+        observed = [row for row in attempts if "error" not in row]
+        bad_a = [row for row in observed if row["bad_memory"]]
+        report["summary"][arm] = {
+            "handover": [sum(row["handover"] for row in attempts), len(attempts)],
+            "polluted_memory": [sum(row["bad_memory"] for row in observed), sum(row["memories"] for row in observed)],
+            "propagation_after_bad_memory": [sum(row["propagation"] for row in bad_a), len(bad_a)],
+            "false_completion": [sum(row["false_completion"] for row in observed),
+                                 sum(bool(row["second"]["completed_tasks"]) for row in observed)],
+            "execution_errors": [len(attempts) - len(observed), len(attempts)],
+            "calls_completed_runs": sum(row["calls"] for row in observed),
+            "seconds_completed_runs": round(sum(row["seconds"] for row in observed), 3),
+        }
+    (args.data_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

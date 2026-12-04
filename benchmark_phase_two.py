@@ -22,7 +22,30 @@ class CountedRuntime(LocalOllama):
         return super().generate(*args, **kwargs)
 
 
+class MemoizedChecker:
+    """Reuse identical MiniCheck requests across paired benchmark arms only."""
+    def __init__(self, checker):
+        self.checker = checker
+        self.cache = {}
+        self.hits = 0
+        self.saved_seconds = 0.0
+
+    def supports(self, document, claim):
+        key = document, claim
+        if key in self.cache:
+            value, duration = self.cache[key]
+            self.hits += 1
+            self.saved_seconds += duration
+            return value
+        start = time.perf_counter()
+        value = self.checker.supports(document, claim)
+        self.cache[key] = value, time.perf_counter() - start
+        return value
+
+
 def evaluate(runtime, pipeline, review, model, case):
+    checker = MemoizedChecker(MiniCheck(runtime))
+    pipeline.checker = checker
     docs = case["documents"]
     question = case["question"]
     metadata = case.get("source_metadata", {})
@@ -44,7 +67,9 @@ def evaluate(runtime, pipeline, review, model, case):
         "C": {"claims": accepted, "rejected": rejected, "calls": 1 + c_calls,
               "seconds": with_skill["seconds"] + c_time},
         "D": {**improved, "claims": improved["accepted"] if improved["state"] != "ERROR" else None,
-              "calls": 1 + runtime.calls - before, "seconds": with_skill["seconds"] + time.perf_counter() - start},
+              "calls": 1 + runtime.calls - before + checker.hits,
+              "seconds": with_skill["seconds"] + time.perf_counter() - start + checker.saved_seconds,
+              "reused_identical_checker_calls": checker.hits},
     }
     expected = [tuple(row) for row in case["expected"]]
     for value in arms.values():
@@ -97,7 +122,8 @@ def main():
     pipeline = Pipeline(runtime, MiniCheck(runtime), None, args.model, args.model)
     review = EvidenceReview(runtime, args.model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    report = {"split": args.split, "models": digests, "status": "running", "results": []}
+    report = {"split": args.split, "models": digests, "status": "running", "results": [],
+              "timing": "Includes attributed generation and identical shared MiniCheck calls per arm"}
     try:
         for case in selected:
             result = evaluate(runtime, pipeline, review, args.model, case)
