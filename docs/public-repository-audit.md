@@ -44,3 +44,20 @@ dependency review and a project license decision remain open.
 The installed pinned package metadata also reports Apache-2.0 for mem0ai
 2.2.1 and qdrant-client 1.20.0, and MIT for langgraph 1.2.25,
 langgraph-checkpoint-sqlite 3.1.3, and ollama 0.6.4.
+
+## Follow-up using the existing audit tools
+
+The follow-up reused Gitleaks 8.24.3 on the local history at
+`ac7fbcc88526f038a1bd983963a697f6bdc79229`. Gitleaks reported 62 scanned commits
+and zero findings. The staged six-file status-and-research change that was
+published as `74e2b0b54f2d1266f2d0f2ed7267b80f5f05161f` also returned zero
+findings. These checks supplement the four-ref baseline audit above. Actions
+logs and non-secret personal-data checks were not repeated in this follow-up.
+
+The existing environment used for the P1 live evaluation returned 58 installed
+distributions via `python -m pip inspect --local`. All 58 had some license
+metadata or classifier, and 40 declared a `License-Expression`. This is an
+inventory of that environment, including tooling. The remaining 18 need
+license-file lookup, and any distribution assessment still requires checking
+the actual upstream terms and what is shipped. The project's code license
+decision and the dependency terms review remain open.
