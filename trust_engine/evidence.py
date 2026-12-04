@@ -69,6 +69,20 @@ def focus_question(text):
     return " ".join(retained) or text
 
 
+# An explicit statement that no value has been set can answer a status question.
+# For value questions, it supplies no value even when it is correctly cited.
+UNSET_VALUE = re.compile(
+    r"\b(?:unknown|undetermined|unavailable|unassigned|under review|to be determined"
+    r"|(?:not (?:yet )?|yet to be )(?:assigned|announced|confirmed|decided|determined|set))\b",
+    re.IGNORECASE,
+)
+STATUS_QUESTION = re.compile(
+    r"\bstatus\b|^\s*(?:has|have|is|are|was|were)\b.*"
+    r"\b(?:assigned|announced|confirmed|decided|determined|set|known|available)\b",
+    re.IGNORECASE,
+)
+
+
 class EvidenceReview:
     def __init__(self, runtime, model):
         self.runtime = runtime
@@ -115,7 +129,16 @@ class EvidenceReview:
 
         admitted = []
         admitted_ids = set()
-        referenced_ids = {key for req in requirements for key in req["answered_by"]}
+        status_requested = any(STATUS_QUESTION.search(part)
+                               for part in re.split(r"(?<=[.!?])\s+", request["question"]))
+        # Status-only claims are ineligible evidence for specific-value requirements.
+        eligible_by_fact = [
+            set(req["answered_by"]) if status_requested and STATUS_QUESTION.search(req["fact"])
+            else {key for key in req["answered_by"]
+                  if not UNSET_VALUE.search(candidates_by_key[key]["claim"])}
+            for req in requirements
+        ]
+        referenced_ids = set().union(*eligible_by_fact)
         reasons = set()
         for key, claim in candidates_by_key.items():
             row = decisions[key]
@@ -132,7 +155,8 @@ class EvidenceReview:
                 continue
             reasons.add(reason)
             rejected.append({**claim, "reason": reason, "conflicting_sources": conflicts})
-        missing = [req["fact"] for req in requirements if admitted_ids.isdisjoint(req["answered_by"])]
+        missing = [req["fact"] for req, eligible in zip(requirements, eligible_by_fact)
+                   if admitted_ids.isdisjoint(eligible)]
         if admitted:
             state = "SUPPORTED" if not missing and not rejected else "PARTIAL"
         elif "unresolved_conflict" in reasons:

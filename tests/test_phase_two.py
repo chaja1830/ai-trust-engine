@@ -72,6 +72,17 @@ class EvidenceReviewTests(unittest.TestCase):
         self.assertEqual(result["state"], "ERROR")
         self.assertFalse(result["accepted"])
 
+    def test_explicitly_unset_value_is_only_admitted_for_a_status_request(self):
+        claim = {"source_id": "a", "claim": "The session time has yet to be assigned."}
+        runtime = Runtime([{"index": 0, "relevant": True, "contradicts": []}])
+        review = EvidenceReview(runtime, "local")
+        docs = {"a": claim["claim"]}
+        result = review.evaluate(Gate(), "What time is the session?", docs, [claim])
+        self.assertEqual(result["state"], "INSUFFICIENT")
+        runtime.requirements[0]["fact"] = "session time status"
+        result = review.evaluate(Gate(), "What is the session time status?", docs, [claim])
+        self.assertEqual(result["state"], "SUPPORTED")
+
     def test_partial_remains_in_checkpoint_without_memory_write(self):
         from trust_engine.integration import Pipeline
 

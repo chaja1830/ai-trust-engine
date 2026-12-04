@@ -155,8 +155,6 @@ class Pipeline:
         assessment = None
         expects_ids = handoff is not None and (not self.evidence_review or bool(records))
         schema = response_schema(expects_ids, bool(task))
-        if expects_ids and self.evidence_review:
-            schema["properties"]["used_memory_ids"]["items"]["enum"] = [row["id"] for row in records]
         for attempt in range(2):
             raw = self.runtime.generate(model, json.dumps(context, ensure_ascii=False),
                                         system=system, structured=schema)
