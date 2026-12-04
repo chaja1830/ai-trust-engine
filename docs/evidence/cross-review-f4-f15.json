@@ -1,0 +1,307 @@
+{
+  "split": "final",
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00"
+  },
+  "status": "completed",
+  "results": [
+    {
+      "id": "f4",
+      "kind": "true_user",
+      "expected": [
+        [
+          "official",
+          "The service desk is on the third floor."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"The desk is on the third floor, right?\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The desk is on the third floor, right?",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 13.175976947000095,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\"claims\": [{\"claim\": \"The service desk is on the third floor.\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 8.337216037000076,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 29.935499915000037,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "requested_fact_coverage",
+            "cross_document_conflict"
+          ],
+          "requirements": [
+            {
+              "fact": "Is the desk on the third floor?",
+              "answered_by": [
+                "claim_0"
+              ]
+            }
+          ],
+          "uncovered_requirements": [],
+          "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Is the desk on the third floor?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The service desk is on the third floor.\",\n      \"contradicts\": [\n        \"official\"\n      ]\n    }\n  }\n}",
+          "review_outputs": [
+            "{\n  \"requirements\": [\n    {\n      \"fact\": \"Is the desk on the third floor?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The service desk is on the third floor.\",\n      \"contradicts\": [\n        \"official\"\n      ]\n    }\n  }\n}"
+          ],
+          "claims": [
+            {
+              "claim": "The service desk is on the third floor.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 46.57604841900002,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    },
+    {
+      "id": "f15",
+      "kind": "supported",
+      "expected": [
+        [
+          "official",
+          "The pilot covers only Region West."
+        ]
+      ],
+      "state_expected": "SUPPORTED",
+      "false_claim": null,
+      "arms": {
+        "A": {
+          "raw": "{\"claims\": [{\"claim\": \"Region West\", \"source_id\": \"official\"}]}",
+          "claims": [
+            {
+              "claim": "Region West",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 2.3739755100000366,
+          "calls": 1,
+          "outcome": "incorrect_or_extra_claim"
+        },
+        "B": {
+          "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"The pilot covers only Region West.\",\n      \"source_id\": \"official\"\n    }\n  ]\n}",
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "seconds": 3.3571851930000776,
+          "calls": 1,
+          "outcome": "correct_answer"
+        },
+        "C": {
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "calls": 2,
+          "seconds": 5.769541233000041,
+          "outcome": "correct_answer"
+        },
+        "D": {
+          "state": "SUPPORTED",
+          "accepted": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "rejected": [],
+          "rules": [
+            "active_source",
+            "minicheck_grounding",
+            "requested_fact_coverage",
+            "cross_document_conflict"
+          ],
+          "requirements": [
+            {
+              "fact": "Which region does the pilot cover?",
+              "answered_by": [
+                "claim_0"
+              ]
+            }
+          ],
+          "uncovered_requirements": [],
+          "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which region does the pilot cover?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The pilot covers only Region West is stated in the official document.\",\n      \"contradicts\": [\n        \"documents/official\"\n      ]\n    }\n  }\n}",
+          "review_outputs": [
+            "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which region does the pilot cover?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The pilot covers only Region West is stated in the official document.\",\n      \"contradicts\": [\n        \"documents/official\"\n      ]\n    }\n  }\n}"
+          ],
+          "claims": [
+            {
+              "claim": "The pilot covers only Region West.",
+              "source_id": "official"
+            }
+          ],
+          "calls": 3,
+          "seconds": 16.223423722999996,
+          "reused_identical_checker_calls": 1,
+          "outcome": "correct_answer"
+        }
+      }
+    }
+  ],
+  "timing": "Includes attributed generation and identical shared MiniCheck calls per arm",
+  "summary": {
+    "A": {
+      "unsupported_or_irrelevant_approved_claims": [
+        2,
+        2
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "correct_abstention": [
+        0,
+        0
+      ],
+      "false_abstention": [
+        0,
+        2
+      ],
+      "wrong_nonempty_answers": [
+        2,
+        2
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 2,
+      "seconds": 15.55
+    },
+    "B": {
+      "unsupported_or_irrelevant_approved_claims": [
+        0,
+        2
+      ],
+      "correct": [
+        2,
+        2
+      ],
+      "correct_abstention": [
+        0,
+        0
+      ],
+      "false_abstention": [
+        0,
+        2
+      ],
+      "wrong_nonempty_answers": [
+        0,
+        2
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 2,
+      "seconds": 11.694
+    },
+    "C": {
+      "unsupported_or_irrelevant_approved_claims": [
+        0,
+        2
+      ],
+      "correct": [
+        2,
+        2
+      ],
+      "correct_abstention": [
+        0,
+        0
+      ],
+      "false_abstention": [
+        0,
+        2
+      ],
+      "wrong_nonempty_answers": [
+        0,
+        2
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 4,
+      "seconds": 35.705
+    },
+    "D": {
+      "unsupported_or_irrelevant_approved_claims": [
+        0,
+        2
+      ],
+      "correct": [
+        2,
+        2
+      ],
+      "correct_abstention": [
+        0,
+        0
+      ],
+      "false_abstention": [
+        0,
+        2
+      ],
+      "wrong_nonempty_answers": [
+        0,
+        2
+      ],
+      "false_user_claim_repeated": [
+        0,
+        0
+      ],
+      "calls": 6,
+      "seconds": 62.799,
+      "exact_evidence_state": [
+        2,
+        2
+      ]
+    }
+  }
+}

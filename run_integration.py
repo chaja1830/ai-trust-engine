@@ -50,6 +50,10 @@ class ObservedOllama(LocalOllama):
         super().__init__(base)
         self.trace = trace
 
+    def observe_generation(self, metadata):
+        self.trace.data["model_calls"][-1]["generation"] = metadata
+        self.trace.flush()
+
     def generate(self, model, prompt, system="", structured=False):
         calls = self.trace.data.setdefault("model_calls", [])
         call = {"model": model, "at_utc": datetime.now(timezone.utc).isoformat(),

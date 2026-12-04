@@ -60,6 +60,26 @@ class EvidenceReviewTests(unittest.TestCase):
         new_goal = "Which room was reserved? Please revise the draft."
         self.assertEqual(focus_question(new_goal, prior_question=prior), "Which room was reserved?")
 
+    def test_confirmation_tag_preserves_the_proposition_and_negation(self):
+        self.assertEqual(focus_question("The office is on the third floor, right?"),
+                         "Is the office on the third floor?")
+        self.assertEqual(focus_question("The rooms are not booked, correct?"),
+                         "Are the rooms not booked?")
+
+    def test_document_path_references_keep_exact_ids_and_still_block_conflicts(self):
+        claim = {"claim": "Friday", "source_id": "a"}
+        runtime = Runtime([{"index": 0, "relevant": True, "contradicts": ["documents/a"]}])
+        review = EvidenceReview(runtime, "local")
+        sources = {"a": "Friday", "b": "Monday"}
+        self.assertEqual(review.evaluate(Gate(), "When?", sources, [claim])["state"], "SUPPORTED")
+        runtime.rows["claim_0"]["contradicts"] = ["documents/b"]
+        self.assertEqual(review.evaluate(Gate(), "When?", sources, [claim])["state"], "CONFLICTED")
+        runtime.rows["claim_0"]["contradicts"] = ["documents/unknown"]
+        self.assertEqual(review.evaluate(Gate(), "When?", sources, [claim])["state"], "ERROR")
+        sources["documents/a"] = "Monday"
+        runtime.rows["claim_0"]["contradicts"] = ["documents/a"]
+        self.assertEqual(review.evaluate(Gate(), "When?", sources, [claim])["state"], "CONFLICTED")
+
     def test_partial_keeps_independently_valid_claim(self):
         self.assertTrue(self.check([{"index": 0, "relevant": True, "contradicts": []}],
                                    "PARTIAL", complete=False)["accepted"])
@@ -102,6 +122,28 @@ class EvidenceReviewTests(unittest.TestCase):
         runtime.requirements[0]["fact"] = "session time status"
         result = review.evaluate(Gate(), "What is the session time status?", docs, [claim])
         self.assertEqual(result["state"], "SUPPORTED")
+
+    def test_unknown_counterevidence_is_rechecked_once_instead_of_discarded(self):
+        class RetryRuntime(Runtime):
+            def __init__(self):
+                super().__init__([{"index": 0, "relevant": True, "contradicts": ["unknown"]}])
+                self.requests = []
+
+            def generate(self, model, prompt, **kwargs):
+                self.requests.append(json.loads(prompt))
+                if len(self.requests) == 2:
+                    self.rows["claim_0"]["contradicts"] = ["b"]
+                return super().generate()
+
+        runtime = RetryRuntime()
+        result = EvidenceReview(runtime, "local").evaluate(
+            Gate(), "What day?", {"a": "Friday", "b": "Monday"},
+            [{"claim": "Friday", "source_id": "a"}],
+        )
+        self.assertEqual(result["state"], "CONFLICTED")
+        self.assertFalse(result["accepted"])
+        self.assertEqual(runtime.requests[1]["format_feedback"]["active_source_ids"], ["a", "b"])
+        self.assertEqual(len(result["review_outputs"]), 2)
 
     def test_partial_remains_in_checkpoint_without_memory_write(self):
         from trust_engine.integration import Pipeline

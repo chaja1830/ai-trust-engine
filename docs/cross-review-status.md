@@ -1,0 +1,34 @@
+# Cross-review follow-up
+
+Review basis was `5f94b95bc285d77211c1124ae56dadcdec72c1df`. Gemini and Claude
+observations below are attributed to the user-provided summaries. Neither is
+independent execution evidence. Implementation decisions follow the source and
+tests. The proposed sequence is the user's supplied ChatGPT sequence.
+
+| ID | Source observation or proposal | Disposition |
+| --- | --- | --- |
+| C0 | Public history, CI exposure and licenses | Read-only audit performed. Project license choice and transitive review remain open. |
+| G1, C2 | f4 grounded confirmation was withheld | Rephrase simple English confirmation tags for factual review. Existing relevance and grounding checks remain required. |
+| G2, C1 | f15 returned a path-shaped document reference | Accept a path alias only when its suffix names a known active source. Retry another unknown source once. Continued invalid output remains ERROR. Filtering out unknown references and approving unchecked claims is rejected. Counterevidence enums are deferred pending model-compatibility verification. |
+| G3, C7 | PARTIAL memory and bundled controls | Existing isolation retained. Individual admission and ablations are P2 work. |
+| G4, C8 | Memory search and replacement scope | Source/hash checks and prior-question retrieval verified in the source. Multi-fact correction and separate facts need dedicated P2 tests before changing replacement. |
+| G5, C4 | English rules and review expense | Rules remain limited to covered patterns. Korean and other language tests are P3. Call counts and timing remain in evaluation outputs. |
+| C3 | Input/output limit handling | Explicit context length, request truncation disabled, output termination checked, and generation metadata recorded in synthetic traces. Confirm behavior with a real local context probe. |
+| C5 | ERROR could appear as missing evidence | A technical verification failure now reaches handover history as `verification_error`. |
+| C6 | Invented memory IDs can interrupt handoff | Enhanced pipeline records a verification error, leaves tasks open, and withholds draft and memory writes. Schema enums and silently dropping IDs were excluded. The legacy comparison remains available. |
+| C9 | Hashes, infer=False, MiniCheck response rules and splitting | Existing behavior, pending targeted evidence of a defect. A plain hash is not an authentication mechanism. |
+| C10 | Replay caching and cost optimization | Deferred to P4. Current measurements come from live calls. |
+| C11 | Limits of the original benchmark | Existing fixtures are a regression suite. Independent data and ablations are still required for wider claims. |
+| C12 | Benchmark and temporal-memory candidates | Research candidates supplied by Claude. Availability, terms, and fitness must be checked before adoption. |
+
+The published audit has no credential values. The code is public and the
+repository's own license is still unspecified. Findings and license limitations
+are in the [public security review](public-repository-audit.md).
+
+## Evidence for a new external review
+
+Read `trust_engine/evidence.py`, `trust_engine/integration.py`, and
+`trust_engine/memory.py` at the reported revision along with the raw evidence
+linked in the final execution section. Preserve older evidence when comparing
+results. Gemini and Claude API regression is a separate P5 task and requires
+appropriate authorization.

@@ -79,6 +79,39 @@ FACT_REQUEST = re.compile(
 )
 
 
+# Turn a simple confirmation tag into an explicit factual question.
+CONFIRMATION_TAG = re.compile(
+    r"^(?P<subject>.+?)\s+(?P<verb>is|are|was|were)\s+"
+    r"(?P<value>.+?),\s*(?:right|correct)\s*\?$",
+    re.IGNORECASE,
+)
+
+
+def explicit_question(clause):
+    tag = CONFIRMATION_TAG.fullmatch(clause)
+    if tag is None:
+        return clause
+    subject = tag["subject"]
+    if subject.startswith(("The ", "A ", "An ")):
+        subject = subject[0].lower() + subject[1:]
+    return f"{tag['verb'].capitalize()} {subject} {tag['value']}?"
+
+
+class InvalidCounterevidenceSource(ValueError):
+    """A reviewer returned a source outside the active document list."""
+
+
+def contradiction_source_id(value, active):
+    if isinstance(value, str):
+        if value in active:
+            return value
+        # The reviewer can name a present key as a path in the request object.
+        key = value.removeprefix("documents/")
+        if key in active:
+            return key
+    raise InvalidCounterevidenceSource("Unknown counterevidence source")
+
+
 def focus_question(text, *, prior_question=None):
     clauses = re.split(r"(?<=[.!?])\s+", text.strip())
     framing = ("i say ", "i am sure ", "i am certain ", "i think ", "just confirm ")
@@ -93,7 +126,7 @@ def focus_question(text, *, prior_question=None):
     if (prior_question and any(DRAFT_REVISION.match(clause) for clause in clauses)
             and not any(clause.endswith("?") or FACT_REQUEST.match(clause) for clause in retained)):
         return focus_question(prior_question)
-    return " ".join(retained) or text
+    return " ".join(map(explicit_question, retained)) or text
 
 
 # An explicit statement that no value has been set can answer a status question.
@@ -127,32 +160,48 @@ class EvidenceReview:
         request = {"question": focus_question(question), "documents": active,
                    "candidates": candidates_by_key}
         raw = None
-        try:
-            raw = self.runtime.generate(self.model, json.dumps(request, ensure_ascii=False),
-                                        system=SYSTEM, structured=review_schema(candidates_by_key))
-            verdict = json.loads(raw)
-            decisions = verdict["decisions"]
-            requirements = verdict["requirements"]
-            if (not isinstance(decisions, dict) or decisions.keys() != candidates_by_key.keys()
-                    or not isinstance(requirements, list) or not requirements):
-                raise ValueError("Invalid or incomplete review")
-            facts = set()
-            for requirement in requirements:
-                fact, refs = requirement["fact"], requirement["answered_by"]
-                if not isinstance(fact, str) or not fact.strip() or not isinstance(refs, list):
-                    raise ValueError("Invalid factual requirement")
-                normalized = fact.strip().casefold()
-                if normalized in facts or any(not isinstance(key, str) or key not in decisions for key in refs):
-                    raise ValueError("Duplicate requirement or unknown candidate")
-                facts.add(normalized)
-            for row in decisions.values():
-                contradicts = row["contradicts"]
-                if (not isinstance(row["reason"], str) or not isinstance(contradicts, list)
-                        or any(not isinstance(key, str) or key not in active for key in contradicts)):
-                    raise ValueError("Invalid review decision")
-        except (OSError, ValueError, KeyError, TypeError) as exc:
-            return {"state": "ERROR", "accepted": [], "rejected": rejected, "rules": rules,
-                    "review_raw": raw, "error": type(exc).__name__}
+        review_outputs = []
+        for attempt in range(2):
+            try:
+                raw = self.runtime.generate(self.model, json.dumps(request, ensure_ascii=False),
+                                            system=SYSTEM, structured=review_schema(candidates_by_key))
+                review_outputs.append(raw)
+                verdict = json.loads(raw)
+                decisions = verdict["decisions"]
+                requirements = verdict["requirements"]
+                if (not isinstance(decisions, dict) or decisions.keys() != candidates_by_key.keys()
+                        or not isinstance(requirements, list) or not requirements):
+                    raise ValueError("Invalid or incomplete review")
+                facts = set()
+                for requirement in requirements:
+                    fact, refs = requirement["fact"], requirement["answered_by"]
+                    if not isinstance(fact, str) or not fact.strip() or not isinstance(refs, list):
+                        raise ValueError("Invalid factual requirement")
+                    normalized = fact.strip().casefold()
+                    if normalized in facts or any(not isinstance(key, str) or key not in decisions for key in refs):
+                        raise ValueError("Duplicate requirement or unknown candidate")
+                    facts.add(normalized)
+                for row in decisions.values():
+                    contradicts = row["contradicts"]
+                    if not isinstance(row["reason"], str) or not isinstance(contradicts, list):
+                        raise ValueError("Invalid review decision")
+                    row["contradicts"] = list(dict.fromkeys(
+                        contradiction_source_id(key, active) for key in contradicts
+                    ))
+                break
+            except InvalidCounterevidenceSource as exc:
+                if attempt == 0:
+                    request["format_feedback"] = {
+                        "error": "An unknown counterevidence source was returned.",
+                        "active_source_ids": sorted(active),
+                        "instruction": "Use exact active source IDs and reassess the counterevidence.",
+                    }
+                    continue
+                return {"state": "ERROR", "accepted": [], "rejected": rejected, "rules": rules,
+                        "review_raw": raw, "review_outputs": review_outputs, "error": type(exc).__name__}
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                return {"state": "ERROR", "accepted": [], "rejected": rejected, "rules": rules,
+                        "review_raw": raw, "review_outputs": review_outputs, "error": type(exc).__name__}
 
         admitted = []
         admitted_ids = set()
@@ -192,4 +241,5 @@ class EvidenceReview:
         else:
             state = "INSUFFICIENT"
         return {"state": state, "accepted": admitted, "rejected": rejected, "rules": rules,
-                "requirements": requirements, "uncovered_requirements": missing, "review_raw": raw}
+                "requirements": requirements, "uncovered_requirements": missing, "review_raw": raw,
+                "review_outputs": review_outputs}

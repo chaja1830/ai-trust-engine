@@ -1,0 +1,40 @@
+[
+  {
+    "case": "normal",
+    "outcome": "returned",
+    "response": "OK",
+    "metadata": [
+      {
+        "num_ctx": 512,
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 33,
+        "eval_count": 2
+      }
+    ]
+  },
+  {
+    "case": "input_limit",
+    "outcome": "OllamaGenerationError",
+    "metadata": [
+      {
+        "http_status": 400,
+        "num_ctx": 512,
+        "done_reason": "input_context_limit"
+      }
+    ]
+  },
+  {
+    "case": "output_limit",
+    "outcome": "OllamaGenerationError",
+    "metadata": [
+      {
+        "num_ctx": 512,
+        "done": true,
+        "done_reason": "length",
+        "prompt_eval_count": 42,
+        "eval_count": 1
+      }
+    ]
+  }
+]

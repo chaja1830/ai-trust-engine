@@ -1,8 +1,10 @@
 import hashlib
 import json
 import unittest
+from io import BytesIO
+from unittest.mock import patch
 
-from trust_engine.integration import MiniCheck, Pipeline
+from trust_engine.integration import LocalOllama, MiniCheck, OllamaGenerationError, Pipeline
 
 
 def claim(text, source="doc"):
@@ -122,6 +124,30 @@ class ContractTests(unittest.TestCase):
         self.runtime.outputs["b"][0]["used_memory_ids"] = ["invented"]
         with self.assertRaises(ValueError):
             self.pipeline.second(self.state)
+
+    def test_enhanced_handoff_keeps_invalid_memory_reference_as_verification_error(self):
+        self.handoff()
+        self.pipeline.evidence_review = object()
+        self.runtime.outputs["b"][0]["used_memory_ids"] = ["invented"]
+        outcome = self.pipeline.second(self.state)
+        output = outcome["result"]
+        self.assertEqual(output["evidence_state"], "ERROR")
+        self.assertEqual(output["status"], "verification_error")
+        self.assertEqual(outcome["history"][-1]["status"], "verification_error")
+        self.assertEqual(output["open_tasks"], self.state["open_tasks"])
+        self.assertFalse(output["deliverable"])
+        self.assertEqual(len(self.memory.rows), 1)
+
+    def test_generation_length_limit_cannot_approve_a_complete_looking_answer(self):
+        runtime = LocalOllama(num_ctx=1024)
+        data = b'{"response":"Yes","done":true,"done_reason":"length","prompt_eval_count":900}'
+        with patch("trust_engine.integration.urllib.request.urlopen", return_value=BytesIO(data)) as call:
+            with self.assertRaises(OllamaGenerationError):
+                runtime.generate("local", "question")
+        sent = json.loads(call.call_args.args[0].data)
+        self.assertFalse(sent["truncate"])
+        self.assertFalse(sent["shift"])
+        self.assertEqual(sent["options"]["num_ctx"], 1024)
 
     def test_an_external_task_cannot_be_closed_as_a_draft(self):
         self.handoff()

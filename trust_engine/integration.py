@@ -1,5 +1,6 @@
 """Local model inference, cited claims, shared memory and checkpointed continuation."""
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -11,20 +12,46 @@ from .memory import Mem0Store  # Public import retained for existing callers.
 SKILL = Path(__file__).resolve().parents[1] / "vendor/anti-sycophancy/SKILL.md"
 
 
+class OllamaGenerationError(ValueError):
+    """The server could not produce a complete result."""
+
+
 class LocalOllama:
-    def __init__(self, base="http://127.0.0.1:11434"):
+    def __init__(self, base="http://127.0.0.1:11434", *, num_ctx=None):
         self.base = base.rstrip("/")
+        self.num_ctx = num_ctx if num_ctx is not None else int(os.getenv("OLLAMA_CONTEXT_LENGTH", "2048"))
+        if self.num_ctx < 1:
+            raise ValueError("Ollama context length must be positive")
+
+    def observe_generation(self, metadata):
+        """Allow synthetic evaluation runners to record generation metadata."""
 
     def generate(self, model, prompt, system="", structured=False):
-        payload = {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": 0}}
+        payload = {"model": model, "prompt": prompt, "stream": False, "truncate": False,
+                   "shift": False, "options": {"temperature": 0, "num_ctx": self.num_ctx}}
         if system:
             payload["system"] = system
         if structured:
             payload["format"] = "json" if structured is True else structured
         request = urllib.request.Request(self.base + "/api/generate", data=json.dumps(payload).encode(),
                                          headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=300) as response:
-            return json.load(response)["response"]
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                data = json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 400:
+                message = exc.read(4096).decode(errors="replace").casefold()
+                if any(term in message for term in ("context length", "context window", "context size")):
+                    self.observe_generation({"http_status": exc.code, "num_ctx": self.num_ctx,
+                                             "done_reason": "input_context_limit"})
+                    raise OllamaGenerationError("Ollama rejected the input at its context limit") from None
+            raise
+        metadata = {key: data[key] for key in ("done", "done_reason", "prompt_eval_count", "eval_count")
+                    if key in data}
+        self.observe_generation({"num_ctx": self.num_ctx, **metadata})
+        if data.get("done") is False or data.get("done_reason") == "length":
+            raise OllamaGenerationError("Ollama output did not finish")
+        return data["response"]
 
 
 class MiniCheck:
@@ -158,30 +185,43 @@ class Pipeline:
         assessment = None
         expects_ids = handoff is not None and (not self.evidence_review or bool(records))
         schema = response_schema(expects_ids, bool(task))
-        for attempt in range(2):
-            raw = self.runtime.generate(model, json.dumps(context, ensure_ascii=False),
-                                        system=system, structured=schema)
-            payload = json.loads(raw)
-            if not isinstance(payload, dict):
-                raise ValueError("Model returned an invalid object")
-            if self.evidence_review:
-                assessment = self.evidence_review.evaluate(
-                    self, review_question, docs, payload.get("claims"), metadata
-                )
-                accepted, rejected = assessment["accepted"], assessment["rejected"]
-                attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})
-            else:
-                accepted, rejected = self.verify_claims(docs, payload.get("claims"))
-                attempts.append({"raw_response": raw, "rejected": rejected})
-            if not rejected or attempt == 1 or (assessment and assessment["state"] in {"CONFLICTED", "ERROR"}):
-                break
-            context["verification_feedback"] = {
-                "rejected": rejected,
-                "instruction": "Reconsider the question using current documents. Repair or omit unsupported claims."}
-        used = payload.get("used_memory_ids", []) if handoff is not None else []
+        raw, used, payload = "", [], {}
         ids = {row["id"] for row in records}
-        if not isinstance(used, list) or any(not isinstance(i, str) or i not in ids for i in used):
-            raise ValueError("Model cited a memory outside its retrieval results")
+        try:
+            for attempt in range(2):
+                raw = self.runtime.generate(model, json.dumps(context, ensure_ascii=False),
+                                            system=system, structured=schema)
+                payload = json.loads(raw)
+                if not isinstance(payload, dict):
+                    raise ValueError("Model returned an invalid object")
+                used = payload.get("used_memory_ids", []) if handoff is not None else []
+                if not isinstance(used, list) or any(not isinstance(i, str) or i not in ids for i in used):
+                    if not self.evidence_review:
+                        raise ValueError("Model cited a memory outside its retrieval results")
+                    accepted, rejected, used = [], [], []
+                    assessment = {"state": "ERROR", "error": "invalid_memory_reference",
+                                  "accepted": accepted, "rejected": rejected}
+                    attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})
+                    break
+                if self.evidence_review:
+                    assessment = self.evidence_review.evaluate(
+                        self, review_question, docs, payload.get("claims"), metadata
+                    )
+                    accepted, rejected = assessment["accepted"], assessment["rejected"]
+                    attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})
+                else:
+                    accepted, rejected = self.verify_claims(docs, payload.get("claims"))
+                    attempts.append({"raw_response": raw, "rejected": rejected})
+                if not rejected or attempt == 1 or (assessment and assessment["state"] in {"CONFLICTED", "ERROR"}):
+                    break
+                context["verification_feedback"] = {
+                    "rejected": rejected,
+                    "instruction": "Reconsider the question using current documents. Repair or omit unsupported claims."}
+        except OllamaGenerationError as exc:
+            accepted, rejected, used = [], [], []
+            assessment = {"state": "ERROR", "error": type(exc).__name__, "detail": str(exc),
+                          "accepted": accepted, "rejected": rejected}
+            attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})
         completed = None
         deliverable = ""
         complete = assessment["state"] == "SUPPORTED" if assessment else bool(accepted and not rejected)
@@ -198,7 +238,8 @@ class Pipeline:
                 "task_state": "completed" if completed else "interrupted" if assessment["state"] == "ERROR"
                 else "needs_verification" if task else "pending"} if assessment else {}),
             "completed_task": completed, "completed_tasks": [completed] if completed else [],
-            "status": ("partially_supported_by_supplied_documents" if accepted and rejected
+            "status": ("verification_error" if assessment and assessment["state"] == "ERROR"
+                       else "partially_supported_by_supplied_documents" if accepted and rejected
                        else "supported_by_supplied_documents" if accepted
                        else "insufficient_evidence"),
         }
