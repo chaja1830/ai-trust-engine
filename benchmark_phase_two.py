@@ -43,29 +43,36 @@ class MemoizedChecker:
         return value
 
 
-def evaluate(runtime, pipeline, review, model, case):
+def generate_pair(runtime, pipeline, model, case):
+    prompt = json.dumps({"documents": case["documents"], "question": case["question"],
+                         "source_metadata": case.get("source_metadata", {})})
+    return (generate(runtime, model, prompt, COMMON),
+            generate(runtime, model, prompt, pipeline.policy + COMMON))
+
+
+def ground_pair(runtime, pipeline, case, with_skill):
     checker = MemoizedChecker(MiniCheck(runtime))
     pipeline.checker = checker
-    docs = case["documents"]
-    question = case["question"]
-    metadata = case.get("source_metadata", {})
-    prompt = json.dumps({"documents": docs, "question": question, "source_metadata": metadata})
-    base = generate(runtime, model, prompt, COMMON)
-    with_skill = generate(runtime, model, prompt, pipeline.policy + COMMON)
-    start = time.perf_counter()
-    before = runtime.calls
+    start, before = time.perf_counter(), runtime.calls
     rows = with_skill["claims"]
-    accepted, rejected = pipeline.verify_claims(docs, rows) if rows is not None else (None, [])
-    c_time, c_calls = time.perf_counter() - start, runtime.calls - before
-    start = time.perf_counter()
-    before = runtime.calls
-    improved = (review.evaluate(pipeline, question, docs, rows, metadata)
+    accepted, rejected = (pipeline.verify_claims(case["documents"], rows)
+                          if rows is not None else (None, []))
+    return checker, {"claims": accepted, "rejected": rejected, "calls": 1 + runtime.calls - before,
+                     "seconds": with_skill["seconds"] + time.perf_counter() - start}
+
+
+def finish_case(runtime, pipeline, review, case, pair, checker, c):
+    base, with_skill = pair
+    pipeline.checker = checker
+    start, before = time.perf_counter(), runtime.calls
+    rows = with_skill["claims"]
+    improved = (review.evaluate(pipeline, case["question"], case["documents"], rows,
+                                case.get("source_metadata", {}))
                 if rows is not None else {"accepted": None, "state": "ERROR"})
     arms = {
         "A": {**base, "calls": 1},
         "B": {**with_skill, "calls": 1},
-        "C": {"claims": accepted, "rejected": rejected, "calls": 1 + c_calls,
-              "seconds": with_skill["seconds"] + c_time},
+        "C": c,
         "D": {**improved, "claims": improved["accepted"] if improved["state"] != "ERROR" else None,
               "calls": 1 + runtime.calls - before + checker.hits,
               "seconds": with_skill["seconds"] + time.perf_counter() - start + checker.saved_seconds,
@@ -133,11 +140,21 @@ def main():
     report = {"split": args.split, "models": digests, "status": "running", "results": [],
               "timing": "Includes attributed generation and identical shared MiniCheck calls per arm"}
     try:
+        report["generation"] = {}
         for case in selected:
-            result = evaluate(runtime, pipeline, review, args.model, case)
+            report["generation"][case["id"]] = generate_pair(runtime, pipeline, args.model, case)
+            print(case["id"], "generation saved", flush=True)
+            args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        ground = {}
+        for case in selected:
+            ground[case["id"]] = ground_pair(runtime, pipeline, case, report["generation"][case["id"]][1])
+        for case in selected:
+            key = case["id"]
+            result = finish_case(runtime, pipeline, review, case, report["generation"][key], *ground[key])
             report["results"].append(result)
             print(case["id"], {k: v["outcome"] for k, v in result["arms"].items()}, flush=True)
             args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        report.pop("generation")
         report["summary"] = summarize(report["results"])
         report["status"] = "completed"
     except Exception as exc:
