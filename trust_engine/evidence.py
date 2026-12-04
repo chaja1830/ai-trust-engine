@@ -100,10 +100,10 @@ class EvidenceReview:
             source = claim["source_id"]
             conflicts = [key for key in row["contradicts"]
                          if key != source and priorities[key] >= priorities[source]]
-            if not row["relevant"]:
-                reason = "irrelevant_to_question"
-            elif conflicts:
+            if conflicts:
                 reason = "unresolved_conflict"
+            elif not row["relevant"]:
+                reason = "irrelevant_to_question"
             else:
                 admitted.append(claim)
                 continue

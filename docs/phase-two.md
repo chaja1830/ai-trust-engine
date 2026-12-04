@@ -59,3 +59,25 @@ Synthetic raw traces are safe to record. Local memory and custom logs may contai
 private data and should stay out of Git. Model calls and runtime are measured.
 The default local run uses neither Gemini nor a metered model API. Bespoke model
 weights retain their CC BY-NC 4.0 terms.
+
+## Development observations
+
+| Run | A correct | B correct | C correct | D correct | D conditional model calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial 3-case development subset | 0/3 | 2/3 | 2/3 | 2/3 | 7 |
+| First retest of same three cases | 0/3 | 2/3 | 2/3 | 2/3 | 7 |
+
+The initial reviewer blocked a correct invoice amount and successfully withheld
+a disputed shipment date. The first retest fixed the invoice false rejection but
+returned an invented second verdict index in the shipment case. That error
+contained the candidate without publishing it. It is counted as invalid output
+and not a correct abstention. On the first retest, C took 104.0 seconds and 5
+model calls while D took 119.6 seconds and 7 model calls across these cases.
+These sums include the reused skill generation per arm and reflect runtime
+including model switching.
+
+[Initial development trace](evidence/development-initial.json) ·
+[Development retest](evidence/development-retest.json) ·
+[Initial local handover regression](evidence/smoke-initial.json).
+The initial CI reproduced the false rejection, stopping before B.
+[Actions run 6](https://github.com/chaja1830/ai-trust-engine/actions/runs/47262824037)
