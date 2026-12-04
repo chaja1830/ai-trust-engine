@@ -20,6 +20,8 @@ All runs preserved the original instructions and left external submission open. 
 
 The built-in local integration smoke passed all 21 checks, including same-ID correction, checkpoint recovery, project isolation and a pending external submission. [Raw integration trace](evidence/p2-memory-smoke.json)
 
+The existing six final handover cases also passed 6/6. No unsuitable memory was transferred and no incomplete task was marked complete. Case h8 recovered after the injected interruption. All six preserved instructions and left the external action open. This reran the improved arm on existing synthetic cases. P1 answer results are preserved as historical evidence. [Raw handover trace](evidence/p2-handover.json)
+
 ## Reproduction
 
 Use the existing requirements and models listed in [upstreams.md](upstreams.md). The probe uses local Ollama plus Qwen 2.5 3B, Llama 3.2 3B, Bespoke-MiniCheck and Nomic Embed Text, real Mem0/Qdrant and LangGraph/SQLite. The distinct-fact probe asks for a deadline from the original document, then an inspection fee from the next version of that source. The same-fact control asks for the deadline from both versions. It uses fresh project state per run.
