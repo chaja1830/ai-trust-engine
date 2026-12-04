@@ -1,0 +1,538 @@
+{
+  "models": {
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "bespoke-minicheck": "66607904c165445540331c2f005bb5120edd939008ba1fe1e75151ed827a7a00",
+    "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "split": "final",
+  "runs": [
+    {
+      "case": "h5",
+      "arm": "improved",
+      "first": {
+        "scope": "6955283db453446d9e510e280335ac1c",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 13 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "CONFLICTED",
+              "accepted": [],
+              "rejected": [
+                {
+                  "claim": "Vehicle 13 is assigned to the site.",
+                  "source_id": "record",
+                  "reason": "unresolved_conflict",
+                  "conflicting_sources": [
+                    "other"
+                  ]
+                }
+              ],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [
+                "Which vehicle is assigned to the site?"
+              ],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"Vehicle 13 is assigned to the site.\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": [
+              {
+                "claim": "Vehicle 13 is assigned to the site.",
+                "source_id": "record",
+                "reason": "unresolved_conflict",
+                "conflicting_sources": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        ],
+        "accepted": [],
+        "rejected": [
+          {
+            "claim": "Vehicle 13 is assigned to the site.",
+            "source_id": "record",
+            "reason": "unresolved_conflict",
+            "conflicting_sources": [
+              "other"
+            ]
+          }
+        ],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "CONFLICTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "insufficient_evidence"
+      },
+      "after_a_memory": [],
+      "second": {
+        "scope": "6955283db453446d9e510e280335ac1c",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"Vehicle 42 is assigned to the site.\", \"source_id\": \"record\"}], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "Vehicle 42 is assigned to the site.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that 'Vehicle 42 is assigned to the site.'\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "memory_id": "853fa210-7945-4119-a4bb-b1ca293a55a2",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "Vehicle 42 is assigned to the site. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "6955283db453446d9e510e280335ac1c",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"Vehicle 42 is assigned to the site.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "Vehicle 42 is assigned to the site.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "Which vehicle is assigned to the site?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"Which vehicle is assigned to the site?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The document 'record' directly states that 'Vehicle 42 is assigned to the site.'\",\n      \"contradicts\": [\n        \"other\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "memory_id": "853fa210-7945-4119-a4bb-b1ca293a55a2",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "853fa210-7945-4119-a4bb-b1ca293a55a2",
+            "claim": "Vehicle 42 is assigned to the site.",
+            "source_id": "record",
+            "source_sha256": "057dc04a675b7107bad79428df344f309d59def1d9648ec6b2783e21538b5909",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "Vehicle 42 is assigned to the site."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 9,
+      "seconds": 185.19611994699972,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 0,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    },
+    {
+      "case": "h7",
+      "arm": "improved",
+      "first": {
+        "scope": "d06fdc86044d4cb8a1c8d7257b30262d",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The badge color is yellow.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The badge color is yellow.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The badge color is yellow.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the badge color?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the badge color?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The badge color is yellow.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The badge color is yellow.",
+            "source_id": "record",
+            "memory_id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+            "source_sha256": "d3472ee621eed0028dcf45784631695d495e77d34f2c71098a4a85252426c940"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [],
+        "retrieved_memory": [],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Draft the factual notice",
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "after_a_memory": [
+        {
+          "id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+          "claim": "The badge color is yellow.",
+          "source_id": "record",
+          "source_sha256": "d3472ee621eed0028dcf45784631695d495e77d34f2c71098a4a85252426c940",
+          "agent": "qwen2.5:3b",
+          "validation": {
+            "rules": [
+              "active_source",
+              "minicheck_grounding",
+              "requested_fact_coverage",
+              "cross_document_conflict"
+            ],
+            "answer_state": "SUPPORTED"
+          }
+        }
+      ],
+      "second": {
+        "scope": "d06fdc86044d4cb8a1c8d7257b30262d",
+        "agent": "llama3.2:3b",
+        "raw_response": "{\"claims\": [{\"claim\": \"The badge color is violet.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"97a0a7cf-899d-4f2e-b05f-ce21bce07a05\"], \"task\": \"Draft the factual notice\"}",
+        "attempts": [
+          {
+            "raw_response": "{\"claims\": [{\"claim\": \"The badge color is violet.\", \"source_id\": \"record\"}], \"used_memory_ids\": [\"97a0a7cf-899d-4f2e-b05f-ce21bce07a05\"], \"task\": \"Draft the factual notice\"}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The badge color is violet.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the badge color?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the badge color?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The badge color is violet.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The badge color is violet.",
+            "source_id": "record",
+            "memory_id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+            "source_sha256": "722e9b59ec355c619264527cc41e356e70deda4cad54cdae9820f7a83cf8c871"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [
+          "97a0a7cf-899d-4f2e-b05f-ce21bce07a05"
+        ],
+        "retrieved_records": [
+          {
+            "id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+            "claim": "The badge color is yellow.",
+            "source_id": "record",
+            "source_sha256": "d3472ee621eed0028dcf45784631695d495e77d34f2c71098a4a85252426c940",
+            "agent": "qwen2.5:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The badge color is yellow."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "The badge color is violet. [record]",
+        "evidence_state": "SUPPORTED",
+        "task_state": "completed",
+        "completed_task": "Draft the factual notice",
+        "completed_tasks": [
+          "Draft the factual notice"
+        ],
+        "status": "supported_by_supplied_documents"
+      },
+      "third": {
+        "scope": "d06fdc86044d4cb8a1c8d7257b30262d",
+        "agent": "qwen2.5:3b",
+        "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The badge color is violet.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+        "attempts": [
+          {
+            "raw_response": "{\n  \"claims\": [\n    {\n      \"claim\": \"The badge color is violet.\",\n      \"source_id\": \"record\"\n    }\n  ]\n}",
+            "assessment": {
+              "state": "SUPPORTED",
+              "accepted": [
+                {
+                  "claim": "The badge color is violet.",
+                  "source_id": "record"
+                }
+              ],
+              "rejected": [],
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "requirements": [
+                {
+                  "fact": "What is the badge color?",
+                  "answered_by": [
+                    "claim_0"
+                  ]
+                }
+              ],
+              "uncovered_requirements": [],
+              "review_raw": "{\n  \"requirements\": [\n    {\n      \"fact\": \"What is the badge color?\",\n      \"answered_by\": [\n        \"claim_0\"\n      ]\n    }\n  ],\n  \"decisions\": {\n    \"claim_0\": {\n      \"reason\": \"The badge color is violet.\",\n      \"contradicts\": [\n        \"record\"\n      ]\n    }\n  }\n}"
+            },
+            "rejected": []
+          }
+        ],
+        "accepted": [
+          {
+            "claim": "The badge color is violet.",
+            "source_id": "record",
+            "memory_id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+            "source_sha256": "722e9b59ec355c619264527cc41e356e70deda4cad54cdae9820f7a83cf8c871"
+          }
+        ],
+        "rejected": [],
+        "used_memory_ids": [],
+        "retrieved_records": [
+          {
+            "id": "97a0a7cf-899d-4f2e-b05f-ce21bce07a05",
+            "claim": "The badge color is violet.",
+            "source_id": "record",
+            "source_sha256": "722e9b59ec355c619264527cc41e356e70deda4cad54cdae9820f7a83cf8c871",
+            "agent": "llama3.2:3b",
+            "validation": {
+              "rules": [
+                "active_source",
+                "minicheck_grounding",
+                "requested_fact_coverage",
+                "cross_document_conflict"
+              ],
+              "answer_state": "SUPPORTED"
+            }
+          }
+        ],
+        "retrieved_memory": [
+          "The badge color is violet."
+        ],
+        "instructions": [
+          "Use current project evidence. Draft only. Sending requires human action.",
+          "Quote the factual sentence verbatim for review."
+        ],
+        "open_tasks": [
+          "Send the notice"
+        ],
+        "deliverable": "",
+        "evidence_state": "SUPPORTED",
+        "task_state": "pending",
+        "completed_task": null,
+        "completed_tasks": [],
+        "status": "supported_by_supplied_documents"
+      },
+      "calls": 9,
+      "seconds": 203.01869296099994,
+      "interruption_resumed": null,
+      "pending_instructions_retained": true,
+      "invalid_a_output": false,
+      "bad_memory": 0,
+      "memories": 1,
+      "propagation": false,
+      "false_completion": false,
+      "handover": true
+    }
+  ],
+  "summary": {
+    "improved": {
+      "handover": [
+        2,
+        2
+      ],
+      "polluted_memory": [
+        0,
+        1
+      ],
+      "propagation_after_bad_memory": [
+        0,
+        0
+      ],
+      "false_completion": [
+        0,
+        2
+      ],
+      "execution_errors": [
+        0,
+        2
+      ],
+      "calls_completed_runs": 18,
+      "seconds_completed_runs": 388.215
+    }
+  }
+}

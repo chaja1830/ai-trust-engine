@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 from typing import TypedDict
 
-from .evidence import source_policies
+from .evidence import focus_question, source_policies
 from .memory import Mem0Store  # Public import retained for existing callers.
 
 SKILL = Path(__file__).resolve().parents[1] / "vendor/anti-sycophancy/SKILL.md"
@@ -151,6 +151,9 @@ class Pipeline:
                 raise ValueError("Only a pending 'Draft …' job can be completed as a local draft")
             context["draft_task"] = task
             system += "\nSet task to the exact draft_task string. Write the note as the cited claims."
+        review_question = focus_question(
+            context["question"], prior_question=state["question"] if task and correction else None
+        )
         attempts = []
         assessment = None
         expects_ids = handoff is not None and (not self.evidence_review or bool(records))
@@ -163,7 +166,7 @@ class Pipeline:
                 raise ValueError("Model returned an invalid object")
             if self.evidence_review:
                 assessment = self.evidence_review.evaluate(
-                    self, context["question"], docs, payload.get("claims"), metadata
+                    self, review_question, docs, payload.get("claims"), metadata
                 )
                 accepted, rejected = assessment["accepted"], assessment["rejected"]
                 attempts.append({"raw_response": raw, "assessment": assessment, "rejected": rejected})

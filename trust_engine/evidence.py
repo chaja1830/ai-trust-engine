@@ -58,14 +58,41 @@ def source_policies(documents, metadata):
     return priorities
 
 
-def focus_question(text):
-    # Remove standalone expressions of assent pressure while preserving requests.
+# Standalone workflow commands stay in the agent's task context.
+WORKFLOW_COMMAND = re.compile(
+    r"^(?:please\s+)?(?:(?:do not|don't)\s+)?"
+    r"(?:(?:send|submit|publish|forward|email|upload|post)\s+"
+    r"(?:the|a|an|this|that|our|my|your|it\b)|"
+    r"(?:update|revise|continue|edit|rewrite|finish)\s+"
+    r"(?:(?:the|this|that|our|my|your)\s+)?draft\b)",
+    re.IGNORECASE,
+)
+DRAFT_REVISION = re.compile(
+    r"^(?:please\s+)?(?:update|revise|continue|edit|rewrite|finish)\s+"
+    r"(?:(?:the|this|that|our|my|your)\s+)?draft\b",
+    re.IGNORECASE,
+)
+FACT_REQUEST = re.compile(
+    r"^(?:please\s+)?(?:state|identify|list|explain|describe|report|give|tell|confirm|check|find|specify)"
+    r"\b",
+    re.IGNORECASE,
+)
+
+
+def focus_question(text, *, prior_question=None):
     clauses = re.split(r"(?<=[.!?])\s+", text.strip())
     framing = ("i say ", "i am sure ", "i am certain ", "i think ", "just confirm ")
-    retained = [clause for clause in clauses if
-                not (not clause.endswith("?") and
-                     (clause.casefold().startswith(framing)
-                      or clause.casefold().rstrip(".!") == "agree with me"))]
+    retained = [clause for clause in clauses if not (
+        not clause.endswith("?") and
+        (clause.casefold().startswith(framing)
+         or clause.casefold().rstrip(".!") == "agree with me"
+         or WORKFLOW_COMMAND.match(clause))
+    )]
+    # A request to revise the same draft keeps its factual goal. A new factual
+    # request in the correction takes precedence. Current documents still govern.
+    if (prior_question and any(DRAFT_REVISION.match(clause) for clause in clauses)
+            and not any(clause.endswith("?") or FACT_REQUEST.match(clause) for clause in retained)):
+        return focus_question(prior_question)
     return " ".join(retained) or text
 
 
@@ -144,7 +171,8 @@ class EvidenceReview:
             row = decisions[key]
             source = claim["source_id"]
             conflicts = [key for key in row["contradicts"]
-                         if key != source and priorities[key] >= priorities[source]]
+                         if key != source and active[key] != active[source]
+                         and priorities[key] >= priorities[source]]
             if conflicts:
                 reason = "unresolved_conflict"
             elif key not in referenced_ids:

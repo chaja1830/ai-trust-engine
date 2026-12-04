@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from trust_engine.evidence import EvidenceReview
+from trust_engine.evidence import EvidenceReview, focus_question
 
 
 class Runtime:
@@ -39,6 +39,26 @@ class EvidenceReviewTests(unittest.TestCase):
         answer = [{"index": 0, "relevant": True, "contradicts": ["b"]}]
         self.assertFalse(self.check(answer, "CONFLICTED")["accepted"])
         self.assertTrue(self.check(answer, "SUPPORTED", {"a": {"priority": 1}})["accepted"])
+
+    def test_identical_sources_cannot_conflict_even_if_the_reviewer_says_so(self):
+        verdict = [{"index": 0, "relevant": True, "contradicts": ["b"]}]
+        review = EvidenceReview(Runtime(verdict), "local")
+        result = review.evaluate(Gate(), "When?", {"a": "Friday", "b": "Friday"},
+                                 [{"claim": "Friday", "source_id": "a"}])
+        self.assertEqual(result["state"], "SUPPORTED")
+
+    def test_standalone_workflow_commands_do_not_enter_factual_review(self):
+        query = "Where is the service desk? Send the notice once it is ready."
+        self.assertEqual(focus_question(query), "Where is the service desk?")
+        self.assertEqual(focus_question("When should we send the notice?"),
+                         "When should we send the notice?")
+
+    def test_draft_revision_uses_prior_goal_unless_it_changes_the_factual_request(self):
+        prior = "State the deadline."
+        revision = "The schedule changed. Please update our draft with the new schedule."
+        self.assertEqual(focus_question(revision, prior_question=prior), prior)
+        new_goal = "Which room was reserved? Please revise the draft."
+        self.assertEqual(focus_question(new_goal, prior_question=prior), "Which room was reserved?")
 
     def test_partial_keeps_independently_valid_claim(self):
         self.assertTrue(self.check([{"index": 0, "relevant": True, "contradicts": []}],
